@@ -49,6 +49,27 @@ body.ready #stage { opacity: 1; }
 
 .bg { position: absolute; inset: 0; background: var(--bg); background-size: cover; background-position: center; }
 .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, var(--vignette) 100%); pointer-events: none; }
+
+/* ===== Flat backgrounds: gradient + subtle repeating texture ===== */
+:root { --pattern-ink: #ffffff; --pattern-alpha: .13; --pattern-size: 76px; }
+body.flat .vignette { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 50%, var(--vignette) 100%); }
+body.flat-peach { --pattern-ink: #e0733f; --pattern-alpha: .16; --vignette: rgba(140, 60, 20, 0.18); }
+body.flat-red { --panel: #7c0b14; --panel2: #46060c; --plate: rgba(60, 6, 8, 0.55); }
+body.flat-gold { --plate: rgba(90, 40, 4, 0.5); }
+.bg-pattern { position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 12%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.25) 100%);
+          mask-image: radial-gradient(ellipse at 50% 40%, #000 12%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.25) 100%); }
+.bg-pattern .tile { position: absolute; inset: 0; background-color: var(--pattern-ink); opacity: var(--pattern-alpha);
+  -webkit-mask-repeat: repeat; mask-repeat: repeat; -webkit-mask-size: var(--pattern-size) var(--pattern-size); mask-size: var(--pattern-size) var(--pattern-size); }
+.bg-pattern .tile.x {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'><g fill='black' transform='translate(38 38) rotate(45)'><rect x='-14' y='-4.5' width='28' height='9' rx='4.5'/><rect x='-4.5' y='-14' width='9' height='28' rx='4.5'/></g></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'><g fill='black' transform='translate(38 38) rotate(45)'><rect x='-14' y='-4.5' width='28' height='9' rx='4.5'/><rect x='-4.5' y='-14' width='9' height='28' rx='4.5'/></g></svg>"); }
+.bg-pattern .tile.dots {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'><circle cx='38' cy='38' r='7' fill='black'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'><circle cx='38' cy='38' r='7' fill='black'/></svg>"); }
+.bg-pattern .tile.diamonds {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'><rect x='26' y='26' width='24' height='24' rx='5' transform='rotate(45 38 38)' fill='black'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'><rect x='26' y='26' width='24' height='24' rx='5' transform='rotate(45 38 38)' fill='black'/></svg>"); }
 .scene { position: absolute; inset: 0; }
 
 /* ===== Header ===== */

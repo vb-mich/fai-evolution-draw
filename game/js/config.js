@@ -83,6 +83,22 @@
       C: { name: 'Night bank',               safeSet: 'C', bg: 'assets/img/bg/C.jpg' },
     },
 
+    // Flat backgrounds: a radial gradient plus a subtle repeating texture, no scenery.
+    // URL: flat=<key> (optionally with style=… to force a UI skin; otherwise the flat's own suggestion is used)
+    //      pattern=x|dots|diamonds|none (default x)
+    flats: {
+      red:     { name: 'Rosso (come il video attuale)', style: 'D',
+                 gradient: 'radial-gradient(ellipse at 50% 38%, #ff7a3c 0%, #f5401c 28%, #d2141f 62%, #8a0c1c 100%)' },
+      gold:    { name: 'Oro caldo', style: 'D',
+                 gradient: 'radial-gradient(ellipse at 50% 38%, #ffd96e 0%, #f9a72a 30%, #de6f10 64%, #873907 100%)' },
+      peach:   { name: 'Pesca', style: 'B',
+                 gradient: 'radial-gradient(ellipse at 50% 35%, #fff6ea 0%, #ffdfbd 36%, #ffc193 70%, #f39c66 100%)' },
+      crimson: { name: 'Velluto cremisi', style: 'A',
+                 gradient: 'radial-gradient(ellipse at 50% 32%, #b8203a 0%, #811022 36%, #480818 70%, #1f0309 100%)' },
+      navy:    { name: 'Navy e teal', style: 'C',
+                 gradient: 'radial-gradient(ellipse at 50% 35%, #1f7f98 0%, #12507a 34%, #0a2c52 68%, #04142b 100%)' },
+    },
+
     demo: { n: '110', time: '10:04', combos: { 2: '30', 3: '586', 4: '0687', 5: '35900', 6: '150227' } },
   };
 })();

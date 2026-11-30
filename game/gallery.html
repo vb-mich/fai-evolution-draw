@@ -48,7 +48,7 @@
 </form>
 <div class="grid" id="grid"></div>
 <p class="note">Keyboard in the player: <kbd>space</kbd> pause, <kbd>←</kbd>/<kbd>→</kbd> ±1 s (<kbd>shift</kbd> ±5 s), <kbd>,</kbd>/<kbd>.</kbd> frame step, <kbd>0</kbd>–<kbd>6</kbd> jump to countdown, Fai2…Fai6, recap, <kbd>R</kbd> restart, <kbd>D</kbd> debug overlay.
-URL parameters: <code>n, ora, fai2…fai6, seed, style, set, bg, speed, t, debug, mode=capture&amp;fps=60</code>.</p>
+URL parameters: <code>n, ora, fai2…fai6, seed, style, set, bg, flat, pattern, speed, t, debug, mode=capture&amp;fps=60</code>.</p>
 <script>
   const STYLES = [
     { key: 'D', name: 'D · Vault room', desc: 'Closest to the Figma draft: warm golden vault, designer safes (set 1), red panel. Reference option.' },
@@ -56,24 +56,37 @@ URL parameters: <code>n, ora, fai2…fai6, seed, style, set, bg, speed, t, debug
     { key: 'B', name: 'B · Candy clay', desc: 'Cream and peach with coral accents, brandbook toy objects. The lightest, friendliest option.' },
     { key: 'C', name: 'C · Night bank', desc: 'Navy and teal vault with gold rims; red is reserved for the hero safe and accents.' },
   ];
+  const FLATS = [
+    ['red', 'Rosso – like the current video'], ['gold', 'Warm golden'], ['peach', 'Peach'],
+    ['crimson', 'Deep crimson velvet'], ['navy', 'Navy and teal'],
+  ];
+  const PATTERNS = [['x', 'Soft x'], ['dots', 'Dots'], ['diamonds', 'Diamonds'], ['none', 'No texture']];
   const MOMENTS = [['Countdown', 2.2], ['Fai2 spin', 6.6], ['Fai2 prize', 9.4], ['Fai4 spin', 21], ['Fai6 stop', 42], ['Recap', 48]];
   const form = document.getElementById('params'), grid = document.getElementById('grid');
+  let flatSel = { flat: 'red', pattern: 'x' };
   function qs(extra) {
     const p = new URLSearchParams();
     for (const [k, v] of new FormData(form)) if (v) p.set(k, v);
     for (const k in extra) p.set(k, extra[k]);
     return 'index.html?' + p.toString();
   }
+  function card(title, desc, base, controls) {
+    const el = document.createElement('div'); el.className = 'card';
+    el.innerHTML = `<div class="frame"><iframe src="${qs(Object.assign({ t: 9.4 }, base))}" loading="lazy"></iframe></div>
+      <div class="body"><h2>${title}</h2><p>${desc}</p>${controls || ''}<div class="links">
+      <a class="play" target="_blank" href="${qs(base)}">Play full</a>
+      ${MOMENTS.map(([l, t]) => `<a target="_blank" href="${qs(Object.assign({ t }, base))}">${l}</a>`).join('')}</div></div>`;
+    return el;
+  }
   function render() {
     grid.innerHTML = '';
-    for (const s of STYLES) {
-      const card = document.createElement('div'); card.className = 'card';
-      card.innerHTML = `<div class="frame"><iframe src="${qs({ style: s.key, t: 9.4 })}" loading="lazy"></iframe></div>
-        <div class="body"><h2>${s.name}</h2><p>${s.desc}</p><div class="links">
-        <a class="play" target="_blank" href="${qs({ style: s.key })}">Play full</a>
-        ${MOMENTS.map(([l, t]) => `<a target="_blank" href="${qs({ style: s.key, t })}">${l}</a>`).join('')}</div></div>`;
-      grid.appendChild(card);
-    }
+    for (const s of STYLES) grid.appendChild(card(s.name, s.desc, { style: s.key }));
+    const sel = (name, opts, cur) => `<select name="${name}">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+    const flatCard = card('Flat background', 'No scenery: a colour gradient with a light repeating texture. Pick the colour and the texture; the UI skin follows the colour.',
+      { flat: flatSel.flat, pattern: flatSel.pattern },
+      `<div class="params" style="padding:0 0 10px"><label>Colour ${sel('flat', FLATS, flatSel.flat)}</label><label>Texture ${sel('pattern', PATTERNS, flatSel.pattern)}</label></div>`);
+    flatCard.querySelectorAll('select').forEach((s) => s.addEventListener('change', () => { flatSel[s.name] = s.value; render(); }));
+    grid.appendChild(flatCard);
   }
   form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
   render();

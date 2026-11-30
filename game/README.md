@@ -21,6 +21,8 @@ about 51 seconds at 1920×1080. No build step, no server-side code. The team rec
 | `style` | visual style: `D` vault room, `A` velluto e oro, `B` candy clay, `C` night bank | `D` |
 | `set` | safe image set: `a`, `b` (designer exports), `A`, `B`, `C`, `D` (generated per style) | style default |
 | `bg` | override the background image path (`bg=` for the plain gradient) | style default |
+| `flat` | flat background instead of scenery: `red`, `gold`, `peach`, `crimson`, `navy` (a gradient plus a light texture; the UI skin follows the colour unless `style` is given) | – |
+| `pattern` | texture on a flat background: `x`, `dots`, `diamonds`, `none` | `x` |
 | `t` | start paused at this second (for screenshots) | – |
 | `speed` | playback speed factor in live mode | `1` |
 | `debug` | `1` shows the time overlay and the reserved badge slot | – |

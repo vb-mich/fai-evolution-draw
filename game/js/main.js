@@ -23,11 +23,16 @@
     return Object.assign({}, g, { digits: s.split('').map(Number) });
   });
 
-  // ---- style
-  const styleKey = (q.get('style') || 'D').toUpperCase();
+  // ---- style (optionally on a flat gradient background)
+  const flatKey = (q.get('flat') || '').toLowerCase();
+  const flat = C.flats[flatKey] || null;
+  if (flatKey && !flat) console.warn('unknown flat background ' + flatKey);
+  const styleKey = (q.get('style') || (flat ? flat.style : 'D')).toUpperCase();
   const style = Object.assign({}, C.styles[styleKey] || C.styles.D);
   if (q.has('bg')) style.bg = q.get('bg') || null;   // bg=assets/img/bg/x.jpg or bg= (none)
-  document.body.className = 'style-' + (C.styles[styleKey] ? styleKey : 'D');
+  if (flat) style.bg = null;                          // gradient instead of scenery
+  const pattern = (q.get('pattern') || (flat ? 'x' : 'none')).toLowerCase();
+  document.body.className = 'style-' + (C.styles[styleKey] ? styleKey : 'D') + (flat ? ' flat flat-' + flatKey : '');
   let safeSet = q.get('set') || style.safeSet;
   if (!C.safeSets[safeSet]) { console.warn('unknown safe set ' + safeSet); safeSet = 'b'; }
   const setDef = C.safeSets[safeSet];
@@ -68,7 +73,12 @@
 
   function build() {
     const bg = FAI.el('div', 'bg', stage);
-    if (style.bg) bg.style.backgroundImage = `url(${style.bg})`;
+    if (flat) bg.style.backgroundImage = flat.gradient;
+    else if (style.bg) bg.style.backgroundImage = `url(${style.bg})`;
+    if (pattern !== 'none' && ['x', 'dots', 'diamonds'].includes(pattern)) {
+      const p = FAI.el('div', 'bg-pattern', stage);
+      FAI.el('div', 'tile ' + pattern, p);
+    }
     FAI.el('div', 'vignette', stage);
 
     const header = new FAI.Header(stage, draw);
@@ -117,7 +127,7 @@
       strip.render(t, rcStart + 0.1);
       if (debug) {
         hud.textContent = `t ${t.toFixed(2)} / ${total.toFixed(2)} s   ${clock.paused ? 'paused' : 'playing'}   ` +
-          `mode ${clock.mode}   speed ${clock.speed}   style ${styleKey} set ${safeSet}   seed ${draw.seed}`;
+          `mode ${clock.mode}   speed ${clock.speed}   style ${styleKey} set ${safeSet}${flat ? ' flat ' + flatKey + ' pattern ' + pattern : ''}   seed ${draw.seed}`;
       }
     }
     function frame() {
