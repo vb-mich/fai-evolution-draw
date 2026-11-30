@@ -1,0 +1,1 @@
+Casual-game 3D render in a friendly cartoon style: chunky rounded shapes, glossy clay-and-metal materials, soft studio key light with a gentle rim light, crisp clean edges, high contrast that stays readable from a distance, cheerful and premium. No photorealism, no grit, no scratches. Absolutely no text, no letters, no numbers, no logos, no brand marks, no watermarks.

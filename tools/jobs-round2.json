@@ -1,0 +1,32 @@
+[
+  {
+    "out": "references/style-explorations/A-velluto-oro/bg.png",
+    "size": "1536x1024", "quality": "medium", "n": 1,
+    "prompt": "Background plate for a lottery live-draw TV screen, 16:9 landscape, NO safe and NO object in the centre. A luxurious theatre-like vault room: deep crimson velvet drapes tied back at both sides, a dark burgundy wall with subtle damask pattern, polished brass and gold trims, two warm wall lamps, warm spotlights from above creating soft pools of light on a dark polished wooden stage floor. In the centre-bottom an EMPTY round gold pedestal with small warm lights along its rim, nothing standing on it. A few gold coins near the pedestal base. Colour palette: deep crimson and burgundy backdrop, gold and ivory highlights; red is rich and dark, never flat. The whole centre of the frame stays open and uncluttered; the bottom third is calm."
+  },
+  {
+    "out": "references/style-explorations/A-velluto-oro/safe-front.png",
+    "size": "1024x1024", "quality": "medium", "n": 1, "background": "transparent",
+    "prompt": "Strict frontal orthographic view of a single cartoon 3D safe, perfectly centred, filling about 80% of the frame, closed. Cubic body with rounded corners and four short gold feet. The front face is a flat ivory-cream enamel door panel inside a thick rounded gold rim; on the door a large gold spoked handle wheel slightly right of centre and a round gold combination dial at the upper left; small gold rivets in the corners; a gold hinge strip on the left edge. Glossy clay-and-metal materials, soft studio light from the top left. Isolated on a fully transparent background, no floor, no cast shadow outside the object, no sparkles, no coins, no text, no logos."
+  },
+  {
+    "out": "references/style-explorations/B-candy-clay/bg.png",
+    "size": "1536x1024", "quality": "medium", "n": 1,
+    "prompt": "Background plate for a lottery live-draw TV screen, 16:9 landscape, NO safe and NO object in the centre. A bright, airy scene in soft 3D clay toy style: warm cream and soft peach backdrop with large subtle coral-red rounded geometric shapes, two small white clay clouds high up. Playful oversized toy-like objects only at the far left and far right edges: a chunky yellow padlock, a golden key, a few silver chain links, a confetti popper, two balloons (sky blue, sunflower yellow). In the centre-bottom an EMPTY round cream pedestal with a thin gold rim, nothing standing on it. Colour palette: cream, peach, coral red, sunflower yellow, gold, a touch of sky blue. Friendly, light, uncluttered centre; the bottom third is calm."
+  },
+  {
+    "out": "references/style-explorations/B-candy-clay/safe-front.png",
+    "size": "1024x1024", "quality": "medium", "n": 1, "background": "transparent",
+    "prompt": "Strict frontal orthographic view of a single cartoon 3D safe in soft clay toy style, perfectly centred, filling about 80% of the frame, closed. Cubic body with very rounded corners and four short feet, coral-red body. The front face is a flat cream-white door panel inside a thick rounded coral-red rim; on the door a large gold spoked handle wheel slightly right of centre and a round gold combination dial at the upper left; a gold hinge strip on the left edge. Matte clay body with glossy gold metal parts, soft studio light from the top left. Isolated on a fully transparent background, no floor, no cast shadow outside the object, no confetti, no text, no logos."
+  },
+  {
+    "out": "references/style-explorations/C-night-bank/bg.png",
+    "size": "1536x1024", "quality": "medium", "n": 1,
+    "prompt": "Background plate for a lottery live-draw TV screen, 16:9 landscape, NO safe and NO object in the centre. A modern stylised bank vault interior at night: deep navy blue and dark teal walls, two big round vault doors with spoked wheels and rivets in the background at left and right, soft volumetric light beams from above, subtle gold rim lighting on the edges, a dark reflective floor. In the centre-bottom an EMPTY round dark pedestal with a thin red glowing ring, nothing standing on it. A few gold coin stacks near the pedestal base. Colour palette: navy and teal backdrop, gold accents, cyan highlights, a touch of red in the pedestal ring only. Dramatic but friendly; the centre of the frame stays open; the bottom third is calm."
+  },
+  {
+    "out": "references/style-explorations/C-night-bank/safe-front.png",
+    "size": "1024x1024", "quality": "medium", "n": 1, "background": "transparent",
+    "prompt": "Strict frontal orthographic view of a single cartoon 3D safe, perfectly centred, filling about 80% of the frame, closed. Cubic body with rounded corners and four short gold feet, glossy cherry-red body. The front face is a flat glossy cherry-red door panel inside a thick rounded brushed-gold rim; on the door a large gold spoked handle wheel slightly right of centre and a round gold combination dial at the upper left; small gold rivets in the corners; a gold hinge strip on the left edge. Glossy metal materials, soft studio light from the top left with a subtle cyan rim light. Isolated on a fully transparent background, no floor, no cast shadow outside the object, no sparkles, no coins, no text, no logos."
+  }
+]

@@ -1,0 +1,88 @@
+/* All tunables in one place. Durations in seconds, sizes in stage pixels (1920x1080). */
+(function () {
+  const FAI = (window.FAI = window.FAI || {});
+
+  FAI.CONFIG = {
+    stage: { w: 1920, h: 1080 },
+
+    timing: {
+      countdown: 4.0,   // title + 3,2,1
+      enter: 0.8,       // safe and panel come in
+      spinDelay: 0.3,   // pause before the reels start
+      spinBase: 1.8,    // first reel stops this long after the spin start
+      stagger: 0.5,     // delay between consecutive stops (left to right)
+      lock: 0.55,       // after the last bounce: flash + shake
+      open: 0.6,        // door swing
+      prize: 1.9,       // prize on screen
+      exit: 0.75,       // digits fly to the recap strip, safe leaves
+      overlap: 0.3,     // next scene starts this early
+      recapHold: 6.0,   // final recap hold
+    },
+
+    reel: {
+      cruise: 16,       // digits per second at full speed
+      upT: 0.35,        // spin-up time
+      brakeT: 0.4,      // from cruise down to the readable approach
+      finalT: 1.2,      // readable approach duration
+      finalK: 4,        // digits traversed during the readable approach
+      finalP: 1.6,      // approach curve exponent (higher = slower last digit)
+      bounceA: 0.2,     // overshoot in digits
+      bounceT: 0.35,    // overshoot + settle time
+      cellH: 150, winW: 150, winH: 240, gap: 22, labelH: 46,
+      openAngle: 78,    // door swing in degrees (keep < 90 so the door stays visible)
+    },
+
+    games: [
+      { id: 2, prize: '50€',     color: '#8c5a2e' },
+      { id: 3, prize: '200€',    color: '#43a047' },
+      { id: 4, prize: '1.000€',  color: '#2f8fe0' },
+      { id: 5, prize: '5.000€',  color: '#f2891e' },
+      { id: 6, prize: '10.000€', color: '#d8321f' },
+    ],
+
+    // Safe image sets. Each set has a folder with safe2.png … safe6.png (falls back to base.png) and the
+    // door rectangle inside each image as fractions [x, y, w, h]; hinge 'left' = one door, 'double' = two doors.
+    safeSets: {
+      a: { name: 'Designer set 1 (Figma Option 1 colours)', dir: 'assets/img/safes-a', doors: 'designer' },
+      b: { name: 'Designer set 2 (colour-coded per game)',  dir: 'assets/img/safes-b', doors: 'designer' },
+      A: { name: 'Generated – ivory & gold (velvet)', dir: 'assets/img/safes-A',
+           doors: { default: { door: [0.11, 0.12, 0.78, 0.73], hinge: 'left' }, 6: { door: [0.08, 0.12, 0.84, 0.73], hinge: 'double' } } },
+      B: { name: 'Generated – coral clay (candy)', dir: 'assets/img/safes-B',
+           doors: { default: { door: [0.12, 0.13, 0.76, 0.72], hinge: 'left' }, 6: { door: [0.08, 0.13, 0.84, 0.72], hinge: 'double' } } },
+      C: { name: 'Generated – cherry & gold (night bank)', dir: 'assets/img/safes-C',
+           doors: { default: { door: [0.13, 0.13, 0.74, 0.72], hinge: 'left' }, 6: { door: [0.08, 0.13, 0.84, 0.72], hinge: 'double' } } },
+      D: { name: 'Generated – gold & red (vault room)', dir: 'assets/img/safes-D',
+           doors: { default: { door: [0.12, 0.12, 0.76, 0.73], hinge: 'left' }, 6: { door: [0.08, 0.12, 0.84, 0.73], hinge: 'double' } } },
+    },
+    designerDoors: {
+      2: { door: [0.12, 0.11, 0.76, 0.72], hinge: 'left' },
+      3: { door: [0.10, 0.12, 0.80, 0.70], hinge: 'left' },
+      4: { door: [0.13, 0.12, 0.74, 0.71], hinge: 'left' },
+      5: { door: [0.17, 0.12, 0.66, 0.71], hinge: 'left' },
+      6: { door: [0.09, 0.12, 0.82, 0.71], hinge: 'double' },
+    },
+    safeHeight: 360,  // rendered height of every safe
+
+    texts: {
+      title: 'ESTRAZIONE N. {n}',
+      time: 'ORE {t}',
+      countdown: 'LE COMBINAZIONI STANNO PER ESSERE SVELATE…',
+      perEuro: 'PER 1€ GIOCATO',
+      recapTitle: 'LE COMBINAZIONI VINCENTI',
+      legal1: 'IL GIOCO PUÒ CAUSARE DIPENDENZA PATOLOGICA',
+      legal2: 'IL GIOCO È VIETATO AI MINORI DI 18 ANNI',
+      legal3: 'Lottoitalia S.r.l. | Concessione ADM del 17 Novembre 2025',
+      legal4: 'Informati sulle probabilità di vincita e sul regolamento di gioco, con le relative modalità e limiti di giocata, sui siti www.adm.gov.it, www.fai3.it, www.fai4.it, su app e presso i punti vendita.',
+    },
+
+    // Visual styles: CSS class on <body> plus which safe set and background to use.
+    styles: {
+      D: { name: 'Vault room (Figma draft)', safeSet: 'D', bg: 'assets/img/bg/D.jpg' },
+      A: { name: 'Velluto e oro',            safeSet: 'A', bg: 'assets/img/bg/A.jpg' },
+      B: { name: 'Candy clay',               safeSet: 'B', bg: 'assets/img/bg/B.jpg' },
+      C: { name: 'Night bank',               safeSet: 'C', bg: 'assets/img/bg/C.jpg' },
+    },
+
+    demo: { n: '110', time: '10:04', combos: { 2: '30', 3: '586', 4: '0687', 5: '35900', 6: '150227' } },
+  };
+})();

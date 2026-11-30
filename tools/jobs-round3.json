@@ -1,0 +1,71 @@
+[
+  {
+    "out": "references/style-explorations/A-velluto-oro/bg-ext.png",
+    "size": "1536x1024",
+    "quality": "medium",
+    "ref": [
+      "tools/outpaint/A-velluto-oro-shifted.png"
+    ],
+    "mask": "tools/outpaint/A-velluto-oro-mask.png",
+    "prompt": "Extend the scene downwards: continue a luxurious theatre-like vault room with a dark polished wooden stage floor seamlessly into the masked bottom area, same perspective, same lighting, same materials, nothing new added, no objects, no text."
+  },
+  {
+    "out": "references/style-explorations/B-candy-clay/bg-ext.png",
+    "size": "1536x1024",
+    "quality": "medium",
+    "ref": [
+      "tools/outpaint/B-candy-clay-shifted.png"
+    ],
+    "mask": "tools/outpaint/B-candy-clay-mask.png",
+    "prompt": "Extend the scene downwards: continue a bright soft 3D clay toy scene with a warm cream and peach floor seamlessly into the masked bottom area, same perspective, same lighting, same materials, nothing new added, no objects, no text."
+  },
+  {
+    "out": "references/style-explorations/C-night-bank/bg-ext.png",
+    "size": "1536x1024",
+    "quality": "medium",
+    "ref": [
+      "tools/outpaint/C-night-bank-shifted.png"
+    ],
+    "mask": "tools/outpaint/C-night-bank-mask.png",
+    "prompt": "Extend the scene downwards: continue a modern stylised bank vault interior at night with a dark reflective navy floor seamlessly into the masked bottom area, same perspective, same lighting, same materials, nothing new added, no objects, no text."
+  },
+  {
+    "out": "references/style-explorations/A-velluto-oro/bg-floor.png",
+    "size": "1536x1024",
+    "quality": "medium",
+    "prompt": "Background plate for a lottery live-draw TV screen, 16:9 landscape, NO safe, NO pedestal, NO object in the centre. A luxurious theatre-like vault room: deep crimson velvet drapes tied back at both sides, a dark burgundy wall with subtle damask pattern, polished brass and gold trims, two warm wall lamps, warm spotlights from above. IMPORTANT COMPOSITION: the wall meets the floor at 55% of the image height; the lower 45% of the image is only an empty dark polished wooden floor with soft reflections. Colour palette: deep crimson and burgundy, gold and ivory highlights."
+  },
+  {
+    "out": "references/style-explorations/B-candy-clay/bg-floor.png",
+    "size": "1536x1024",
+    "quality": "medium",
+    "prompt": "Background plate for a lottery live-draw TV screen, 16:9 landscape, NO safe, NO pedestal, NO object in the centre. A bright, airy scene in soft 3D clay toy style: warm cream and soft peach backdrop with large subtle coral-red rounded shapes, two small white clay clouds high up; playful toy objects only at the far left and right edges (yellow padlock, golden key, silver chain links, confetti popper, balloons). IMPORTANT COMPOSITION: the backdrop meets the floor at 55% of the image height; the lower 45% is only an empty smooth cream-peach floor. Colour palette: cream, peach, coral red, sunflower yellow, gold, a touch of sky blue."
+  },
+  {
+    "out": "references/style-explorations/C-night-bank/bg-floor.png",
+    "size": "1536x1024",
+    "quality": "medium",
+    "prompt": "Background plate for a lottery live-draw TV screen, 16:9 landscape, NO safe, NO pedestal, NO object in the centre. A modern stylised bank vault interior at night: deep navy and dark teal walls, two big round vault doors with spoked wheels at left and right, soft volumetric light beams from above, subtle gold rim lighting, cyan wall lamps. IMPORTANT COMPOSITION: the wall meets the floor at 55% of the image height; the lower 45% is only an empty dark reflective navy floor. Colour palette: navy and teal, gold accents, cyan highlights."
+  },
+  {
+    "out": "references/style-explorations/A-velluto-oro/safe-front-green.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1,
+    "prompt": "Strict frontal orthographic view of a single cartoon 3D safe, perfectly centred, filling about 80% of the frame, closed. Cubic body with rounded corners and four short gold feet. The front face is a flat ivory-cream enamel door panel inside a thick rounded gold rim; on the door a large gold spoked handle wheel slightly right of centre and a round gold combination dial at the upper left; small gold rivets in the corners; a gold hinge strip on the left edge. Glossy clay-and-metal materials, soft studio light from the top left. Placed on a completely flat, uniform, pure bright green (#00FF00) background that fills the whole frame, no floor, no shadow outside the object, no sparkles, no coins, no text, no logos."
+  },
+  {
+    "out": "references/style-explorations/B-candy-clay/safe-front-green.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1,
+    "prompt": "Strict frontal orthographic view of a single cartoon 3D safe in soft clay toy style, perfectly centred, filling about 80% of the frame, closed. Cubic body with very rounded corners and four short feet, coral-red body. The front face is a flat cream-white door panel inside a thick rounded coral-red rim; on the door a large gold spoked handle wheel slightly right of centre and a round gold combination dial at the upper left; a gold hinge strip on the left edge. Matte clay body with glossy gold metal parts, soft studio light from the top left. Placed on a completely flat, uniform, pure bright green (#00FF00) background that fills the whole frame, no floor, no shadow outside the object, no confetti, no text, no logos."
+  },
+  {
+    "out": "references/style-explorations/C-night-bank/safe-front-green.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1,
+    "prompt": "Strict frontal orthographic view of a single cartoon 3D safe, perfectly centred, filling about 80% of the frame, closed. Cubic body with rounded corners and four short gold feet, glossy cherry-red body. The front face is a flat glossy cherry-red door panel inside a thick rounded brushed-gold rim; on the door a large gold spoked handle wheel slightly right of centre and a round gold combination dial at the upper left; small gold rivets in the corners; a gold hinge strip on the left edge. Glossy metal materials, soft studio light from the top left with a subtle cyan rim light. Placed on a completely flat, uniform, pure bright green (#00FF00) background that fills the whole frame, no floor, no shadow outside the object, no sparkles, no coins, no text, no logos."
+  }
+]

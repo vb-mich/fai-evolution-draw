@@ -1,0 +1,16 @@
+[
+  {
+    "out": "references/style-explorations/B-candy-clay/safe-front-green.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1,
+    "prompt": "Strict frontal orthographic view of a single cartoon 3D safe in soft clay toy style, perfectly centred, filling about 80% of the frame, closed. Cubic body with very rounded corners and four short feet, coral-red body. The front face is a flat cream-white door panel inside a thick rounded coral-red rim; on the door a large gold spoked handle wheel slightly right of centre and a round gold combination dial at the upper left; a gold hinge strip on the left edge. Matte clay body with glossy gold metal parts, soft studio light from the top left. Placed on a completely flat, uniform, pure bright green (#00FF00) background that fills the whole frame, no floor, no shadow outside the object, no confetti, no text, no logos."
+  },
+  {
+    "out": "references/style-explorations/C-night-bank/safe-front-green.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1,
+    "prompt": "Strict frontal orthographic view of a single cartoon 3D safe, perfectly centred, filling about 80% of the frame, closed. Cubic body with rounded corners and four short gold feet, glossy cherry-red body. The front face is a flat glossy cherry-red door panel inside a thick rounded brushed-gold rim; on the door a large gold spoked handle wheel slightly right of centre and a round gold combination dial at the upper left; small gold rivets in the corners; a gold hinge strip on the left edge. Glossy metal materials, soft studio light from the top left with a subtle cyan rim light. Placed on a completely flat, uniform, pure bright green (#00FF00) background that fills the whole frame, no floor, no shadow outside the object, no sparkles, no coins, no text, no logos."
+  }
+]

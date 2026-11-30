@@ -1,0 +1,13 @@
+{
+  "name": "fai-draw-tools",
+  "private": true,
+  "type": "module",
+  "description": "Dev tools for the Fai draw page: static server, frame capture, asset generation",
+  "scripts": {
+    "serve": "python serve.py 8765",
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

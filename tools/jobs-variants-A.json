@@ -1,0 +1,47 @@
+[
+  {
+    "out": "references/style-explorations/A-velluto-oro/variants/safe2-green.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "ref": [
+      "references/style-explorations/A-velluto-oro/safe-front-green.png"
+    ],
+    "prompt": "Use the reference image as the exact model: the same cartoon 3D safe, same shape and proportions, same gold rim, wheel, dial, hinge strip and rivets, same strict frontal camera, same lighting, same materials, and the same pure bright green (#00FF00) flat background filling the whole frame with nothing else in it. No text, no logos. Change only one thing: the flat door panel colour becomes warm chocolate brown; the rim and all metal parts stay gold."
+  },
+  {
+    "out": "references/style-explorations/A-velluto-oro/variants/safe3-green.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "ref": [
+      "references/style-explorations/A-velluto-oro/safe-front-green.png"
+    ],
+    "prompt": "Use the reference image as the exact model: the same cartoon 3D safe, same shape and proportions, same gold rim, wheel, dial, hinge strip and rivets, same strict frontal camera, same lighting, same materials, and the same pure bright green (#00FF00) flat background filling the whole frame with nothing else in it. No text, no logos. Change only one thing: the flat door panel colour becomes fresh leaf green; the rim and all metal parts stay gold."
+  },
+  {
+    "out": "references/style-explorations/A-velluto-oro/variants/safe4-green.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "ref": [
+      "references/style-explorations/A-velluto-oro/safe-front-green.png"
+    ],
+    "prompt": "Use the reference image as the exact model: the same cartoon 3D safe, same shape and proportions, same gold rim, wheel, dial, hinge strip and rivets, same strict frontal camera, same lighting, same materials, and the same pure bright green (#00FF00) flat background filling the whole frame with nothing else in it. No text, no logos. Change only one thing: the flat door panel colour becomes bright sky blue; the rim and all metal parts stay gold."
+  },
+  {
+    "out": "references/style-explorations/A-velluto-oro/variants/safe5-green.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "ref": [
+      "references/style-explorations/A-velluto-oro/safe-front-green.png"
+    ],
+    "prompt": "Use the reference image as the exact model: the same cartoon 3D safe, same shape and proportions, same gold rim, wheel, dial, hinge strip and rivets, same strict frontal camera, same lighting, same materials, and the same pure bright green (#00FF00) flat background filling the whole frame with nothing else in it. No text, no logos. Change only one thing: the flat door panel colour becomes vivid tangerine orange; the rim and all metal parts stay gold."
+  },
+  {
+    "out": "references/style-explorations/A-velluto-oro/variants/safe6-green.png",
+    "size": "1536x1024",
+    "quality": "high",
+    "ref": [
+      "references/style-explorations/A-velluto-oro/safe-front-green.png"
+    ],
+    "prompt": "Use the reference image as the exact model: the same cartoon 3D safe, same shape and proportions, same gold rim, wheel, dial, hinge strip and rivets, same strict frontal camera, same lighting, same materials, and the same pure bright green (#00FF00) flat background filling the whole frame with nothing else in it. No text, no logos. Change: make it a wide double-door version of the same safe, about twice as wide as tall, with two door panels meeting at a vertical gold seam in the middle, each door with its own gold wheel, the dial only on the left door, hinge strips on both outer edges; the door panels are cherry red; the rim and all metal parts stay gold."
+  }
+]

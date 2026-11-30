@@ -1,0 +1,14 @@
+# client reference material (confidential spec, video, raw exports) and internal analysis
+references/
+docs/
+
+# local tooling and outputs
+tools/node_modules/
+tools/outpaint/
+out/
+.claude/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.log

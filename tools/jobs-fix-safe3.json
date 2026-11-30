@@ -1,0 +1,38 @@
+[
+  {
+    "out": "references/style-explorations/A-velluto-oro/variants/safe3-magenta.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "ref": [
+      "references/style-explorations/A-velluto-oro/safe-front-green.png"
+    ],
+    "prompt": "Use the reference image as the exact model: the same cartoon 3D safe, same shape and proportions, same gold rim, wheel, dial, hinge strip and rivets, same strict frontal camera, same lighting, same materials. Replace the background with a completely flat, uniform, pure bright magenta (#FF00FF) background filling the whole frame with nothing else in it. Change only one other thing: the flat door panel colour becomes fresh leaf green; the rim and all metal parts stay gold. No text, no logos."
+  },
+  {
+    "out": "references/style-explorations/B-candy-clay/variants/safe3-magenta.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "ref": [
+      "references/style-explorations/B-candy-clay/safe-front-green.png"
+    ],
+    "prompt": "Use the reference image as the exact model: the same cartoon 3D safe, same shape and proportions, same gold rim, wheel, dial, hinge strip and rivets, same strict frontal camera, same lighting, same materials. Replace the background with a completely flat, uniform, pure bright magenta (#FF00FF) background filling the whole frame with nothing else in it. Change only one other thing: the flat door panel colour becomes fresh leaf green; the rim and all metal parts stay gold. No text, no logos."
+  },
+  {
+    "out": "references/style-explorations/C-night-bank/variants/safe3-magenta.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "ref": [
+      "references/style-explorations/C-night-bank/safe-front-green.png"
+    ],
+    "prompt": "Use the reference image as the exact model: the same cartoon 3D safe, same shape and proportions, same gold rim, wheel, dial, hinge strip and rivets, same strict frontal camera, same lighting, same materials. Replace the background with a completely flat, uniform, pure bright magenta (#FF00FF) background filling the whole frame with nothing else in it. Change only one other thing: the flat door panel colour becomes fresh leaf green; the rim and all metal parts stay gold. No text, no logos."
+  },
+  {
+    "out": "references/style-explorations/D-figma-vault/variants/safe3-magenta.png",
+    "size": "1024x1024",
+    "quality": "high",
+    "ref": [
+      "references/style-explorations/D-figma-vault/safe-front-green.png"
+    ],
+    "prompt": "Use the reference image as the exact model: the same cartoon 3D safe, same shape and proportions, same gold rim, wheel, dial, hinge strip and rivets, same strict frontal camera, same lighting, same materials. Replace the background with a completely flat, uniform, pure bright magenta (#FF00FF) background filling the whole frame with nothing else in it. Change only one other thing: the flat door panel colour becomes fresh leaf green; the rim and all metal parts stay gold. No text, no logos."
+  }
+]

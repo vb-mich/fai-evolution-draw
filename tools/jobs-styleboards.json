@@ -1,0 +1,23 @@
+[
+  {
+    "out": "references/style-explorations/A-velluto-oro/board.png",
+    "size": "1536x1024",
+    "quality": "medium",
+    "n": 2,
+    "prompt": "Key art for a lottery live-draw TV screen, 16:9 landscape. A luxurious theatre-like vault room: deep crimson velvet drapes and a dark burgundy wall with subtle damask pattern, polished brass and gold trims, warm spotlights from above creating soft pools of light on a dark wooden stage floor. In the centre a cartoon 3D safe in ivory-cream enamel with rounded gold corners, a big gold spoked handle wheel and a gold combination dial, standing on a round gold pedestal. A few gold coins and small sparkles around it. Colour palette: deep crimson and burgundy as the backdrop, gold and ivory as highlights; red is rich and dark, never a flat bright fill. Keep the bottom third of the image calm and empty for a UI strip."
+  },
+  {
+    "out": "references/style-explorations/B-candy-clay/board.png",
+    "size": "1536x1024",
+    "quality": "medium",
+    "n": 2,
+    "prompt": "Key art for a lottery live-draw TV screen, 16:9 landscape. A bright, airy scene in soft 3D clay toy style. Background in warm cream and soft peach with large subtle coral-red rounded geometric shapes and a coral-red rounded platform in the foreground. Around the scene, playful oversized toy-like objects: a chunky yellow padlock, a golden key, a few silver chain links, a confetti popper, two balloons. In the centre a cartoon 3D safe in coral red with a cream-white door panel, a gold combination dial and a gold spoked handle, standing on a small cream pedestal. Colour palette: cream, peach, coral red, sunflower yellow, gold, a touch of sky blue. Friendly, light and inviting, not heavy. Keep the bottom third of the image calm and empty for a UI strip."
+  },
+  {
+    "out": "references/style-explorations/C-night-bank/board.png",
+    "size": "1536x1024",
+    "quality": "medium",
+    "n": 2,
+    "prompt": "Key art for a lottery live-draw TV screen, 16:9 landscape. A modern stylised bank vault interior at night: deep navy blue and dark teal walls with big round vault-door shapes and rivets in the background, soft volumetric light beams from above, subtle gold rim lighting on the edges. In the centre a cartoon 3D safe in glossy cherry red with brushed gold hardware, a big gold spoked handle wheel and a gold combination dial, standing on a dark pedestal with a thin red glowing ring. A few gold coins and sparkles around it. Colour palette: navy and teal backdrop, cherry red hero object, gold accents, cyan highlights. Dramatic but friendly and premium. Keep the bottom third of the image calm and empty for a UI strip."
+  }
+]
