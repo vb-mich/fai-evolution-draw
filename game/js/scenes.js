@@ -129,6 +129,7 @@
       tl.prizeStart = tl.openStart + 0.25;
       tl.exitStart = tl.openStart + T.open + T.prize;
       tl.end = tl.exitStart + T.exit;
+      tl.pillAt = tl.end - 0.1;
 
       // reel motions; resting digits and coin burst are seeded per draw/game
       const rng = FAI.rng(FAI.hash(`${draw.seed}:${game.id}`));

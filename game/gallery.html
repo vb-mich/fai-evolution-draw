@@ -44,11 +44,12 @@
   <label>Fai6 <input type="text" name="fai6" value="150227" maxlength="6"></label>
   <label>Seed <input type="text" name="seed" value="1"></label>
   <label>Safe set <select name="set"><option value="">style default</option><option value="a">designer set 1 (Figma Option 1)</option><option value="b">designer set 2 (colour-coded)</option></select></label>
+  <label>Layout <select name="layout"><option value="">Panel below the safe</option><option value="embedded">A · Lock plate above the door</option><option value="door">B · Reels on the door</option></select></label>
   <button type="submit">Apply</button>
 </form>
 <div class="grid" id="grid"></div>
 <p class="note">Keyboard in the player: <kbd>space</kbd> pause, <kbd>←</kbd>/<kbd>→</kbd> ±1 s (<kbd>shift</kbd> ±5 s), <kbd>,</kbd>/<kbd>.</kbd> frame step, <kbd>0</kbd>–<kbd>6</kbd> jump to countdown, Fai2…Fai6, recap, <kbd>R</kbd> restart, <kbd>D</kbd> debug overlay.
-URL parameters: <code>n, ora, fai2…fai6, seed, style, set, bg, flat, pattern, speed, t, debug, mode=capture&amp;fps=60</code>.</p>
+URL parameters: <code>n, ora, fai2…fai6, seed, layout, style, set, bg, flat, pattern, speed, t, debug, mode=capture&amp;fps=60</code>.</p>
 <script>
   const STYLES = [
     { key: 'D', name: 'D · Vault room', desc: 'Closest to the Figma draft: warm golden vault, designer safes (set 1), red panel. Reference option.' },

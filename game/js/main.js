@@ -32,6 +32,8 @@
   if (q.has('bg')) style.bg = q.get('bg') || null;   // bg=assets/img/bg/x.jpg or bg= (none)
   if (flat) style.bg = null;                          // gradient instead of scenery
   const pattern = (q.get('pattern') || (flat ? 'x' : 'none')).toLowerCase();
+  let layout = (q.get('layout') || 'panel').toLowerCase();
+  if (!C.layouts[layout]) { console.warn('unknown layout ' + layout); layout = 'panel'; }
   document.body.className = 'style-' + (C.styles[styleKey] ? styleKey : 'D') + (flat ? ' flat flat-' + flatKey : '');
   let safeSet = q.get('set') || style.safeSet;
   if (!C.safeSets[safeSet]) { console.warn('unknown safe set ' + safeSet); safeSet = 'b'; }
@@ -91,10 +93,12 @@
     t0 = cd.dur;
 
     games.forEach((g, i) => {
-      const gs = new FAI.GameScene(stage, g, i, draw, strip, images);
+      const gs = layout === 'panel'
+        ? new FAI.GameScene(stage, g, i, draw, strip, images)
+        : new FAI.GameSceneEmbedded(stage, g, i, draw, strip, images, layout);
       const start = t0 - T.overlap;
       scenes.push({ s: gs, start, dur: gs.duration() });
-      strip.setVisibleAt(i, start + gs.tl.end - 0.1);
+      strip.setVisibleAt(i, start + gs.tl.pillAt);
       t0 = start + gs.duration();
     });
 
@@ -127,7 +131,7 @@
       strip.render(t, rcStart + 0.1);
       if (debug) {
         hud.textContent = `t ${t.toFixed(2)} / ${total.toFixed(2)} s   ${clock.paused ? 'paused' : 'playing'}   ` +
-          `mode ${clock.mode}   speed ${clock.speed}   style ${styleKey} set ${safeSet}${flat ? ' flat ' + flatKey + ' pattern ' + pattern : ''}   seed ${draw.seed}`;
+          `mode ${clock.mode}   speed ${clock.speed}   layout ${layout}   style ${styleKey} set ${safeSet}${flat ? ' flat ' + flatKey + ' pattern ' + pattern : ''}   seed ${draw.seed}`;
       }
     }
     function frame() {

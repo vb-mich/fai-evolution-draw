@@ -11,7 +11,8 @@
       spinDelay: 0.3,   // pause before the reels start
       spinBase: 1.8,    // first reel stops this long after the spin start
       stagger: 0.5,     // delay between consecutive stops (left to right)
-      lock: 0.55,       // after the last bounce: flash + shake
+      lock: 0.55,       // after the last bounce: flash + shake (wheel turns in the embedded layouts)
+      stamp: 0.6,       // layout 'door' only: digits fly to the recap strip before the door swings
       open: 0.6,        // door swing
       prize: 1.9,       // prize on screen
       exit: 0.75,       // digits fly to the recap strip, safe leaves
@@ -82,6 +83,16 @@
       B: { name: 'Candy clay',               safeSet: 'B', bg: 'assets/img/bg/B.jpg' },
       C: { name: 'Night bank',               safeSet: 'C', bg: 'assets/img/bg/C.jpg' },
     },
+
+    // Layouts: 'panel' = reels in a panel below the safe (original); 'embedded' = reels in a lock plate set into the
+    // safe body above the door (A); 'door' = reels on the door itself, digits stamped to the strip before it opens (B).
+    layouts: {
+      panel:    { name: 'Panel below the safe' },
+      embedded: { name: 'A · Lock plate above the door' },
+      door:     { name: 'B · Reels on the door' },
+    },
+    cabinet: { rim: 20, pad: 16, plateP: 26, plateT: 14, doorH: 260, gapPD: 14, feet: 16, minInner: 500, seam: 6,
+               doorReelTop: 14, wheelRow: 200, bottom: 891 },
 
     // Flat backgrounds: a radial gradient plus a subtle repeating texture, no scenery.
     // URL: flat=<key> (optionally with style=… to force a UI skin; otherwise the flat's own suggestion is used)

@@ -18,6 +18,7 @@ about 51 seconds at 1920×1080. No build step, no server-side code. The team rec
 | `ora` | draw time shown in the header | `10:04` |
 | `fai2` … `fai6` | the drawn digits, one string per game (`fai4=0687`) | demo values |
 | `seed` | seeds the reels' resting digits and the coin burst; same seed = same video | `1` |
+| `layout` | `panel` reels in a panel below the safe; `embedded` reels in a lock plate set into the safe body above the door (A); `door` reels on the door itself, digits stamped to the strip before it swings (B). The embedded layouts draw a procedural cabinet that stretches with the reel count. | `panel` |
 | `style` | visual style: `D` vault room, `A` velluto e oro, `B` candy clay, `C` night bank | `D` |
 | `set` | safe image set: `a`, `b` (designer exports), `A`, `B`, `C`, `D` (generated per style) | style default |
 | `bg` | override the background image path (`bg=` for the plain gradient) | style default |
