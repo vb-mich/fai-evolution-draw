@@ -32,6 +32,28 @@ about 51 seconds at 1920×1080. No build step, no server-side code. The team rec
 Example:
 `index.html?n=112&ora=10:14&fai2=07&fai3=421&fai4=9305&fai5=18264&fai6=550319&seed=112&style=D`
 
+## Single-scene prototype (`Fai-single-scene.html` gallery, `single.html` player)
+
+Wireframe W1 built on the same engine: all five vaults on screen in two rows, reels inside compact cabinets,
+all twenty reels spin together, vaults stop one after the other under a spotlight, each door opens with coins
+(no prize value), then the recap. `Fai-single-scene.html` is the gallery (style cards, flat-background card,
+draw data and timings applied to every card); `single.html` is the player, which takes the same draw and look
+parameters as `index.html` plus the timings:
+
+| Parameter | Meaning | Default |
+|-----------|---------|---------|
+| `allsp` | all twenty reels spin before the first stop | `3.5` |
+| `pvsp` | per vault: spotlight moves and settles before its first stop | `1.5` |
+| `pvst` | per vault: interval between consecutive reel stops | `0.7` |
+| `pvdo` | per vault: door opens, coins | `2.0` |
+| `pvbb` | per vault: beat before the next spotlight | `0.5` |
+| `build`, `finale`, `transition`, `recap` | cabinets appear, light sweep with all open, fade to recap, recap hold | `1.0`, `3.0`, `1.0`, `5.0` |
+| `panel` | `0` hides the settings panel (also hidden in capture mode; `S` toggles it) | shown |
+
+With the defaults the recap starts at 43.0 s and the whole thing ends at 48.0 s. The player's settings panel
+(and the gallery's timing form) show the total live while you type and rewrite the URL on Apply, so any tuned
+combination is shareable and capturable.
+
 ## Keyboard (live mode)
 
 `space` pause/play · `←`/`→` ±1 s (`shift` ±5 s) · `,`/`.` single frame · `0`–`6` jump to countdown, Fai2…Fai6, recap ·

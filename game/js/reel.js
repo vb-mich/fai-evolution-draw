@@ -75,13 +75,14 @@
       this.r = r;
       const root = (this.root = FAI.el('div', 'reel', parent));
       root.style.width = r.winW + 'px';
-      this.labelEl = FAI.el('div', 'reel-label', root, `<span>${label}</span><i></i>`);
+      this.labelEl = FAI.el('div', 'reel-label', root, `<span style="font-size:${Math.round(r.labelH * 0.74)}px">${label}</span><i></i>`);
       this.labelEl.style.height = r.labelH + 'px';
       const win = (this.win = FAI.el('div', 'reel-win', root));
       win.style.width = r.winW + 'px';
       win.style.height = r.winH + 'px';
       const digits = [];
-      for (let k = 0; k < 30; k++) digits.push(`<div class="cell" style="height:${r.cellH}px;line-height:${r.cellH}px">${k % 10}</div>`);
+      const fs = Math.round(r.cellH * 0.81);
+      for (let k = 0; k < 30; k++) digits.push(`<div class="cell" style="height:${r.cellH}px;line-height:${r.cellH}px;font-size:${fs}px">${k % 10}</div>`);
       const html = digits.join('');
       this.g1 = FAI.el('div', 'strip ghost', win, html);
       this.g2 = FAI.el('div', 'strip ghost', win, html);

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fai – Estrazione (scena unica)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body class="style-D">
+<div id="viewport"><div id="stage"></div></div>
+<div id="hud" class="hidden"></div>
+
+<form id="settings" class="settings hidden" autocomplete="off">
+  <div class="settings-head"><b>Single scene · settings</b><span>press S to hide</span></div>
+  <div class="settings-grid">
+    <label title="All twenty reels spin before the first stop">allsp <input name="allsp" type="number" step="0.1" min="0"></label>
+    <label title="Per vault: spotlight moves and settles">pvsp <input name="pvsp" type="number" step="0.1" min="0"></label>
+    <label title="Per vault: interval between reel stops">pvst <input name="pvst" type="number" step="0.05" min="0"></label>
+    <label title="Per vault: door opens, coins">pvdo <input name="pvdo" type="number" step="0.1" min="0"></label>
+    <label title="Per vault: beat before the next spotlight">pvbb <input name="pvbb" type="number" step="0.1" min="0"></label>
+    <label title="Cabinets appear">build <input name="build" type="number" step="0.1" min="0"></label>
+    <label title="All open, light sweep">finale <input name="finale" type="number" step="0.1" min="0"></label>
+    <label title="Fade to the recap">transition <input name="transition" type="number" step="0.1" min="0"></label>
+    <label title="Recap hold">recap <input name="recap" type="number" step="0.5" min="0"></label>
+  </div>
+  <div class="settings-total" data-total></div>
+  <div class="settings-grid">
+    <label>n. <input name="n" type="text"></label>
+    <label>ora <input name="ora" type="text"></label>
+    <label>seed <input name="seed" type="text"></label>
+    <label>Fai2 <input name="fai2" type="text" maxlength="2"></label>
+    <label>Fai3 <input name="fai3" type="text" maxlength="3"></label>
+    <label>Fai4 <input name="fai4" type="text" maxlength="4"></label>
+    <label>Fai5 <input name="fai5" type="text" maxlength="5"></label>
+    <label>Fai6 <input name="fai6" type="text" maxlength="6"></label>
+  </div>
+  <div class="settings-grid">
+    <label>style <select name="style"><option value="">auto</option><option value="D">D vault room</option><option value="A">A velluto</option><option value="B">B candy</option><option value="C">C night bank</option></select></label>
+    <label>flat <select name="flat"><option value="">none</option><option value="red">red</option><option value="gold">gold</option><option value="peach">peach</option><option value="crimson">crimson</option><option value="navy">navy</option></select></label>
+    <label>texture <select name="pattern"><option value="">default</option><option value="x">x</option><option value="dots">dots</option><option value="diamonds">diamonds</option><option value="none">none</option></select></label>
+  </div>
+  <div class="settings-actions"><button type="submit">Apply and restart</button><button type="button" data-reset>Defaults</button></div>
+</form>
+
+<script src="js/util.js"></script>
+<script src="js/config.js"></script>
+<script src="js/env.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/reel.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/cabinet.js"></script>
+<script src="js/scene-single.js"></script>
+<script src="js/main-single.js"></script>
+</body>
+</html>

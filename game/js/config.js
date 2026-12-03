@@ -94,6 +94,24 @@
     cabinet: { rim: 20, pad: 16, plateP: 26, plateT: 14, doorH: 260, gapPD: 14, feet: 16, minInner: 500, seam: 6,
                doorReelTop: 14, wheelRow: 200, bottom: 891 },
 
+    // Single-scene draw (Fai-single-scene.html, wireframe W1): all five vaults on screen, all reels spin at once,
+    // vaults stop one after the other. Every value can be overridden in the URL with the same name.
+    single: {
+      build: 1.0,     // cabinets appear
+      allsp: 3.5,     // all twenty reels spin before the first stop
+      pvsp: 1.5,      // per vault: spotlight moves and settles before its first stop
+      pvst: 0.7,      // per vault: interval between consecutive reel stops
+      pvdo: 2.0,      // per vault: door opens, coins
+      pvbb: 0.5,      // per vault: beat before the next spotlight
+      finale: 3.0,    // all five open, light sweep
+      transition: 1.0,// fade to the recap
+      recap: 5.0,     // recap hold
+      // compact reels and cabinet used by this layout
+      reel: { cellH: 120, winW: 110, winH: 170, gap: 14, labelH: 26 },
+      cab: { rim: 14, pad: 10, plateP: 20, plateT: 8, doorH: 108, gapPD: 8, feet: 10, minInner: 0, seam: 6 },
+      rows: [[0, 1, 2], [3, 4]], rowTops: [140, 560], gapX: 40,
+    },
+
     // Flat backgrounds: a radial gradient plus a subtle repeating texture, no scenery.
     // URL: flat=<key> (optionally with style=… to force a UI skin; otherwise the flat's own suggestion is used)
     //      pattern=x|dots|diamonds|none (default x)

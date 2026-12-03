@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fai Evolution – single scene, style alternatives</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #14110f; color: #f3ede4; font: 15px/1.45 'Nunito', system-ui, sans-serif; }
+  header { padding: 28px 40px 10px; }
+  h1 { margin: 0 0 6px; font: 700 30px 'Fredoka'; }
+  header p { margin: 0 0 6px; color: #b9afa3; max-width: 900px; }
+  header a { color: #ffb14a; font-weight: 700; }
+  .params { display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 14px 40px 6px; align-items: end; }
+  .params label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #b9afa3; }
+  .params input, .params select { background: #241f1b; color: #fff; border: 1px solid #3a322c; border-radius: 6px; padding: 6px 8px; font: 600 14px 'Nunito'; }
+  .params input[type=text] { width: 110px; }
+  .params input[type=number] { width: 84px; }
+  .params button { background: #e8431f; color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: 700 14px 'Nunito'; cursor: pointer; }
+  .group { padding: 4px 40px 0; font: 700 12px 'Nunito'; letter-spacing: .08em; text-transform: uppercase; color: #8f857a; }
+  .total { margin: 6px 40px 0; display: inline-block; padding: 6px 10px; border-radius: 6px; background: rgba(246,200,76,.14); color: #ffe39a; font-weight: 700; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 22px; padding: 18px 40px 40px; }
+  .card { background: #1d1916; border: 1px solid #2d2722; border-radius: 14px; overflow: hidden; }
+  .card .frame { position: relative; aspect-ratio: 16/9; background: #000; }
+  .card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .card .body { padding: 12px 16px 14px; }
+  .card h2 { margin: 0 0 4px; font: 700 20px 'Fredoka'; }
+  .card p { margin: 0 0 10px; color: #b9afa3; font-size: 13px; }
+  .links a { display: inline-block; margin: 0 8px 6px 0; padding: 6px 10px; border-radius: 7px; background: #2b2520; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; }
+  .links a.play { background: #e8431f; }
+  .note { padding: 0 40px 30px; color: #8f857a; font-size: 13px; max-width: 900px; }
+  kbd { background: #2b2520; border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fai Evolution – single scene, style alternatives</h1>
+  <p>All five vaults on one screen: twenty reels spin together, vaults stop one after the other under a spotlight, each door opens with coins, then the recap. Every card is the same engine with a different skin, paused while Fai3 is stopping. The timings below apply to every card and to the links.</p>
+  <p><a href="gallery.html">Back to the one-vault-at-a-time gallery</a></p>
+</header>
+<form class="params" id="params">
+  <label>Draw n. <input type="text" name="n" value="110"></label>
+  <label>Time <input type="text" name="ora" value="10:04"></label>
+  <label>Fai2 <input type="text" name="fai2" value="30" maxlength="2"></label>
+  <label>Fai3 <input type="text" name="fai3" value="586" maxlength="3"></label>
+  <label>Fai4 <input type="text" name="fai4" value="0687" maxlength="4"></label>
+  <label>Fai5 <input type="text" name="fai5" value="35900" maxlength="5"></label>
+  <label>Fai6 <input type="text" name="fai6" value="150227" maxlength="6"></label>
+  <label>Seed <input type="text" name="seed" value="1"></label>
+</form>
+<div class="group">Timings (seconds)</div>
+<form class="params" id="timings">
+  <label title="All twenty reels spin before the first stop">allsp <input type="number" name="allsp" step="0.1" min="0" value="3.5"></label>
+  <label title="Per vault: spotlight moves and settles">pvsp <input type="number" name="pvsp" step="0.1" min="0" value="1.5"></label>
+  <label title="Per vault: interval between reel stops">pvst <input type="number" name="pvst" step="0.05" min="0" value="0.7"></label>
+  <label title="Per vault: door opens, coins">pvdo <input type="number" name="pvdo" step="0.1" min="0" value="2"></label>
+  <label title="Per vault: beat before the next spotlight">pvbb <input type="number" name="pvbb" step="0.1" min="0" value="0.5"></label>
+  <label title="All open, light sweep">finale <input type="number" name="finale" step="0.1" min="0" value="3"></label>
+  <label title="Recap hold">recap <input type="number" name="recap" step="0.5" min="0" value="5"></label>
+  <button type="submit">Apply</button>
+</form>
+<div class="total" id="total"></div>
+<div class="grid" id="grid"></div>
+<p class="note">Keyboard in the player: <kbd>space</kbd> pause, <kbd>←</kbd>/<kbd>→</kbd> ±1 s (<kbd>shift</kbd> ±5 s), <kbd>,</kbd>/<kbd>.</kbd> frame step, <kbd>0</kbd> countdown, <kbd>1</kbd>–<kbd>5</kbd> jump to a vault's spotlight, <kbd>6</kbd> recap, <kbd>R</kbd> restart, <kbd>S</kbd> settings panel, <kbd>D</kbd> debug overlay.
+URL parameters of <code>single.html</code>: <code>n, ora, fai2…fai6, seed, allsp, pvsp, pvst, pvdo, pvbb, build, finale, transition, recap, style, flat, pattern, bg, panel, speed, t, debug, mode=capture&amp;fps=60</code>.</p>
+
+<script src="js/util.js"></script>
+<script src="js/config.js"></script>
+<script src="js/scene-single.js"></script>
+<script>
+  const C = FAI.CONFIG, T = C.timing;
+  const STYLES = [
+    { key: 'D', name: 'D · Vault room', desc: 'Golden vault room, gold cabinets with colour-coded doors. Reference option.' },
+    { key: 'A', name: 'A · Velluto e oro', desc: 'Deep crimson velvet theatre, gold cabinets, ivory tiles.' },
+    { key: 'B', name: 'B · Candy clay', desc: 'Cream and peach, coral cabinets, white tiles.' },
+    { key: 'C', name: 'C · Night bank', desc: 'Navy and teal vault, red cabinets with gold rims, gold digits.' },
+  ];
+  const FLATS = [['red', 'Rosso – like the current video'], ['gold', 'Warm golden'], ['peach', 'Peach'], ['crimson', 'Deep crimson velvet'], ['navy', 'Navy and teal']];
+  const PATTERNS = [['x', 'Soft x'], ['dots', 'Dots'], ['diamonds', 'Diamonds'], ['none', 'No texture']];
+  const TIMING_KEYS = ['allsp', 'pvsp', 'pvst', 'pvdo', 'pvbb', 'finale', 'recap'];
+  const form = document.getElementById('params'), tform = document.getElementById('timings'), grid = document.getElementById('grid'), totalEl = document.getElementById('total');
+  let flatSel = { flat: 'red', pattern: 'x' };
+
+  function settings() {
+    const S = Object.assign({}, C.single);
+    TIMING_KEYS.forEach((k) => { const v = parseFloat(tform.elements[k].value); if (!isNaN(v)) S[k] = Math.max(0, v); });
+    return S;
+  }
+  function games() {
+    return C.games.map((g) => {
+      let s = (form.elements['fai' + g.id].value || '').replace(/\D/g, '');
+      s = (s + '0'.repeat(g.id)).slice(0, g.id);
+      return Object.assign({}, g, { digits: s.split('').map(Number) });
+    });
+  }
+  function moments() {
+    const S = settings(), tl = FAI.singleTimeline(games(), S), s0 = T.countdown - T.overlap;
+    const v = tl.vaults;
+    const m = [
+      ['Countdown', 2.2],
+      ['All spinning', s0 + tl.spinStart + S.allsp * 0.5],
+      ['Fai2 opens', s0 + v[0].open + Math.min(0.7, S.pvdo * 0.4)],
+      ['Fai3 stops', s0 + v[1].firstStop + S.pvst],
+      ['Fai6 stops', s0 + v[4].firstStop + S.pvst * 2],
+      ['Finale', s0 + tl.finaleStart + S.finale * 0.5],
+      ['Recap', s0 + tl.recapAt + 1.5],
+    ].map(([l, t]) => [l, Math.round(t * 10) / 10]);
+    const toRecap = s0 + tl.recapAt, total = toRecap + S.recap;
+    totalEl.textContent = `recap at ${toRecap.toFixed(1)} s · total ${total.toFixed(1)} s`;
+    return m;
+  }
+  function qs(extra) {
+    const p = new URLSearchParams();
+    for (const [k, v] of new FormData(form)) if (String(v).trim()) p.set(k, String(v).trim());
+    for (const [k, v] of new FormData(tform)) if (String(v).trim()) p.set(k, String(v).trim());
+    p.set('panel', '0');
+    for (const k in extra) p.set(k, extra[k]);
+    return 'single.html?' + p.toString();
+  }
+  function card(title, desc, base, controls, M) {
+    const el = document.createElement('div'); el.className = 'card';
+    const preview = M.find((x) => x[0] === 'Fai3 stops')[1];
+    el.innerHTML = `<div class="frame"><iframe src="${qs(Object.assign({ t: preview }, base))}" loading="lazy"></iframe></div>
+      <div class="body"><h2>${title}</h2><p>${desc}</p>${controls || ''}<div class="links">
+      <a class="play" target="_blank" href="${qs(base)}">Play full</a>
+      ${M.map(([l, t]) => `<a target="_blank" href="${qs(Object.assign({ t }, base))}">${l}</a>`).join('')}</div></div>`;
+    return el;
+  }
+  function render() {
+    const M = moments();
+    grid.innerHTML = '';
+    for (const s of STYLES) grid.appendChild(card(s.name, s.desc, { style: s.key }, '', M));
+    const sel = (name, opts, cur) => `<select name="${name}">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+    const flatCard = card('Flat background', 'No scenery: a colour gradient with a light repeating texture. Pick the colour and the texture; the UI skin follows the colour.',
+      { flat: flatSel.flat, pattern: flatSel.pattern },
+      `<div class="params" style="padding:0 0 10px"><label>Colour ${sel('flat', FLATS, flatSel.flat)}</label><label>Texture ${sel('pattern', PATTERNS, flatSel.pattern)}</label></div>`, M);
+    flatCard.querySelectorAll('select').forEach((s) => s.addEventListener('change', () => { flatSel[s.name] = s.value; render(); }));
+    grid.appendChild(flatCard);
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  tform.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  tform.addEventListener('input', moments);
+  render();
+</script>
+</body>
+</html>

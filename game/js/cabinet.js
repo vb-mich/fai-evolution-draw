@@ -3,7 +3,7 @@
    'door'), a dark doorway with coins behind, and a logo plaque on top. Everything is DOM/CSS plus inline SVG, so it
    stretches to any reel count and follows the style tokens. */
 (function () {
-  const FAI = window.FAI, C = FAI.CONFIG, R = C.reel, K = C.cabinet, el = FAI.el;
+  const FAI = window.FAI, C = FAI.CONFIG, el = FAI.el;
   let uid = 0;
 
   const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -52,10 +52,12 @@
   }
 
   FAI.Cabinet = class {
-    /* opts: { n, layout: 'embedded' | 'door', color, logoSrc } */
+    /* opts: { n, layout: 'embedded' | 'door', color, logoSrc, k?: cabinet overrides, r?: reel overrides, compact?: bool } */
     constructor(parent, opts) {
       const { n, layout, color } = opts;
       const isDoor = layout === 'door';
+      const K = (this.K = Object.assign({}, C.cabinet, opts.k || {}));
+      const R = (this.R = Object.assign({}, C.reel, opts.r || {}));
       const G = (this.g = {});
       G.rim = K.rim; G.pad = K.pad; G.feet = K.feet;
       const reelsW = n * R.winW + (n - 1) * R.gap;
@@ -72,7 +74,7 @@
       G.door = { x: G.rim + G.pad, y: G.rim + dy, w: G.innerW, h: G.doorH };   // doorway, relative to the cabinet root
       G.reelsW = reelsW;
 
-      const root = (this.root = el('div', 'cab cab-' + layout, parent));
+      const root = (this.root = el('div', 'cab cab-' + layout + (opts.compact ? ' cab-sm' : ''), parent));
       root.style.width = G.w + 'px'; root.style.height = (G.h + G.feet) + 'px';
       el('div', 'cab-feet', root).innerHTML = '<i></i><i></i>';
       const body = el('div', 'cab-body', root); body.style.height = G.h + 'px';
@@ -124,7 +126,7 @@
     }
     /* reel centre inside the cabinet (relative to the cabinet root) for reel index i of n */
     reelCenter(i, n, layout) {
-      const G = this.g;
+      const G = this.g, R = this.R, K = this.K;
       if (layout !== 'door') {
         return { x: G.rim + G.pad + (G.innerW - G.reelsW) / 2 + i * (R.winW + R.gap) + R.winW / 2,
                  y: G.rim + G.pad + K.plateT + R.labelH + R.winH / 2 };

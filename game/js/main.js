@@ -23,18 +23,11 @@
     return Object.assign({}, g, { digits: s.split('').map(Number) });
   });
 
-  // ---- style (optionally on a flat gradient background)
-  const flatKey = (q.get('flat') || '').toLowerCase();
-  const flat = C.flats[flatKey] || null;
-  if (flatKey && !flat) console.warn('unknown flat background ' + flatKey);
-  const styleKey = (q.get('style') || (flat ? flat.style : 'D')).toUpperCase();
-  const style = Object.assign({}, C.styles[styleKey] || C.styles.D);
-  if (q.has('bg')) style.bg = q.get('bg') || null;   // bg=assets/img/bg/x.jpg or bg= (none)
-  if (flat) style.bg = null;                          // gradient instead of scenery
-  const pattern = (q.get('pattern') || (flat ? 'x' : 'none')).toLowerCase();
+  // ---- style (optionally on a flat gradient background), layout
+  const env = FAI.readEnv(q);
+  const { style, flat, flatKey, pattern, styleKey, debug } = env;
   let layout = (q.get('layout') || 'panel').toLowerCase();
   if (!C.layouts[layout]) { console.warn('unknown layout ' + layout); layout = 'panel'; }
-  document.body.className = 'style-' + (C.styles[styleKey] ? styleKey : 'D') + (flat ? ' flat flat-' + flatKey : '');
   let safeSet = q.get('set') || style.safeSet;
   if (!C.safeSets[safeSet]) { console.warn('unknown safe set ' + safeSet); safeSet = 'b'; }
   const setDef = C.safeSets[safeSet];
@@ -42,24 +35,13 @@
     const d = setDef.doors === 'designer' ? C.designerDoors : setDef.doors;
     return d[id] || d.default;
   };
-  const debug = q.get('debug') === '1';
-
   // ---- stage scaling (letterbox to the viewport)
   const stage = document.getElementById('stage');
-  function fit() {
-    const s = Math.min(innerWidth / C.stage.w, innerHeight / C.stage.h);
-    stage.style.transform = `scale(${s})`;
-  }
-  addEventListener('resize', fit); fit();
+  FAI.fitStage(stage);
 
   // ---- preload
   const images = { safe: {}, logo: {}, doorsOf };
-  const load = (src) => new Promise((res, rej) => {
-    const im = new Image();
-    im.onload = () => res(im);
-    im.onerror = () => rej(new Error('Missing image: ' + src));
-    im.src = src;
-  });
+  const load = FAI.loadImage;
   const jobs = [];
   games.forEach((g) => {
     jobs.push(load(`${setDef.dir}/safe${g.id}.png`)
@@ -74,14 +56,7 @@
     .catch((e) => { console.error(e); FAI.el('div', 'err', document.body, String(e.message)); });
 
   function build() {
-    const bg = FAI.el('div', 'bg', stage);
-    if (flat) bg.style.backgroundImage = flat.gradient;
-    else if (style.bg) bg.style.backgroundImage = `url(${style.bg})`;
-    if (pattern !== 'none' && ['x', 'dots', 'diamonds'].includes(pattern)) {
-      const p = FAI.el('div', 'bg-pattern', stage);
-      FAI.el('div', 'tile ' + pattern, p);
-    }
-    FAI.el('div', 'vignette', stage);
+    FAI.mountBackground(stage, env);
 
     const header = new FAI.Header(stage, draw);
     const strip = new FAI.RecapStrip(stage, games);
