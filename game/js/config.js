@@ -106,8 +106,10 @@
       finale: 3.0,    // all five open, light sweep
       transition: 1.0,// fade to the recap
       recap: 5.0,     // recap hold
-      // compact reels and cabinet used by this layout
-      reel: { cellH: 120, winW: 110, winH: 170, gap: 14, labelH: 26 },
+      // compact reels and cabinet used by this layout: a tight digit pitch (cellH) with a taller window (winH)
+      // keeps about a third of the previous and next digit visible above and below the drawn one
+      reel: { cellH: 100, winW: 110, winH: 188, gap: 14, labelH: 26, fontK: 0.96 },
+      order: '',      // '' = random order of vaults seeded by the draw seed; 'seq' = Fai2…Fai6; or e.g. '2,6,4,3,5'
       cab: { rim: 14, pad: 10, plateP: 20, plateT: 8, doorH: 108, gapPD: 8, feet: 10, minInner: 0, seam: 6 },
       rows: [[0, 1, 2], [3, 4]], rowTops: [140, 560], gapX: 40,
     },

@@ -5,7 +5,7 @@
   const FAI = window.FAI, C = FAI.CONFIG, T = C.timing, R = C.reel, K = C.cabinet, E = FAI.ease;
   const el = FAI.el, u = FAI.u, tf = FAI.tf, op = FAI.op, clamp = FAI.clamp, lerp = FAI.lerp;
   const W = C.stage.w;
-  const logoSrc = (id) => `assets/img/logos/fai${id}.png`;
+  const logoSrc = (id) => FAI.logoSrc(id);
 
   FAI.GameSceneEmbedded = class {
     constructor(stage, game, idx, draw, strip, images, layout) {

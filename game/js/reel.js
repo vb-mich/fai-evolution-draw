@@ -81,7 +81,7 @@
       win.style.width = r.winW + 'px';
       win.style.height = r.winH + 'px';
       const digits = [];
-      const fs = Math.round(r.cellH * 0.81);
+      const fs = Math.round(r.cellH * (r.fontK || 0.81));
       for (let k = 0; k < 30; k++) digits.push(`<div class="cell" style="height:${r.cellH}px;line-height:${r.cellH}px;font-size:${fs}px">${k % 10}</div>`);
       const html = digits.join('');
       this.g1 = FAI.el('div', 'strip ghost', win, html);

@@ -4,7 +4,7 @@
   const FAI = window.FAI, C = FAI.CONFIG, T = C.timing, R = C.reel, E = FAI.ease;
   const el = FAI.el, u = FAI.u, tf = FAI.tf, op = FAI.op, clamp = FAI.clamp, lerp = FAI.lerp;
   const W = C.stage.w;
-  const logoSrc = (id) => `assets/img/logos/fai${id}.png`;
+  const logoSrc = (id) => FAI.logoSrc(id);
   const SAFE_BOTTOM = 640;   // y of the safe's bottom edge
   const GROUP_TOP = 580;     // y of the combination group (logo + reel panel)
   const STRIP_TOP = 916, STRIP_H = 74;  // recap strip band (between the panel and the footer)
@@ -13,7 +13,7 @@
   FAI.Header = class {
     constructor(stage, draw) {
       const root = (this.root = el('div', 'header', stage));
-      this.brand = el('div', 'brand', root, '<img src="assets/img/logos/fai-wordmark-white.svg" alt="Fai">');
+      this.brand = el('div', 'brand' + (FAI.logoSet === 'multi' ? '' : ' brand-badge'), root, FAI.masterLogoHTML());
       this.plate = el('div', 'plate', root,
         `<div class="title">${FAI.fmt(C.texts.title, { n: draw.n })}</div><div class="time">${FAI.fmt(C.texts.time, { t: draw.time })}</div>`);
       this.badge = el('div', 'badge-slot', root);

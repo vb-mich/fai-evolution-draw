@@ -48,7 +48,7 @@
       .catch(() => { console.warn(`${setDef.dir}/safe${g.id}.png missing, using base.png`); return load(`${setDef.dir}/base.png`); })
       .catch(() => { console.warn(`${setDef.dir} has no base.png, falling back to set b`); return load(`assets/img/safes-b/safe${g.id}.png`); })
       .then((im) => (images.safe[g.id] = im)));
-    jobs.push(load(`assets/img/logos/fai${g.id}.png`).then((im) => (images.logo[g.id] = im)));
+    jobs.push(load(FAI.logoSrc(g.id)).then((im) => (images.logo[g.id] = im)));
   });
   if (style.bg) jobs.push(load(style.bg).catch((e) => { console.warn(e.message + ' (using gradient)'); style.bg = null; }));
   Promise.all(jobs.concat([document.fonts ? document.fonts.ready : Promise.resolve()]))

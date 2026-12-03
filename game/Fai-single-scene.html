@@ -36,7 +36,7 @@
 <body>
 <header>
   <h1>Fai Evolution – single scene, style alternatives</h1>
-  <p>All five vaults on one screen: twenty reels spin together, vaults stop one after the other under a spotlight, each door opens with coins, then the recap. Every card is the same engine with a different skin, paused while Fai3 is stopping. The timings below apply to every card and to the links.</p>
+  <p>All five vaults on one screen: twenty reels spin together, vaults stop one after the other in a random order (seeded by the draw seed, or forced with the Order field) under a spotlight, each door opens with coins, then the recap. Every card is the same engine with a different skin, paused while the second vault is stopping. The timings below apply to every card and to the links.</p>
   <p><a href="gallery.html">Back to the one-vault-at-a-time gallery</a></p>
 </header>
 <form class="params" id="params">
@@ -48,6 +48,8 @@
   <label>Fai5 <input type="text" name="fai5" value="35900" maxlength="5"></label>
   <label>Fai6 <input type="text" name="fai6" value="150227" maxlength="6"></label>
   <label>Seed <input type="text" name="seed" value="1"></label>
+  <label title="Stop order: empty = random by seed, seq = Fai2…Fai6, or a list like 2,6,4,3,5">Order <input type="text" name="order" value="" placeholder="random"></label>
+  <label>Logos <select name="logos"><option value="">Multi-colour</option><option value="navy">Dark blue</option><option value="red">Red</option></select></label>
 </form>
 <div class="group">Timings (seconds)</div>
 <form class="params" id="timings">
@@ -95,19 +97,21 @@ URL parameters of <code>single.html</code>: <code>n, ora, fai2…fai6, seed, all
     });
   }
   function moments() {
-    const S = settings(), tl = FAI.singleTimeline(games(), S), s0 = T.countdown - T.overlap;
-    const v = tl.vaults;
+    const S = settings(), G = games(), s0 = T.countdown - T.overlap;
+    const order = FAI.singleOrder(G, form.elements.seed.value || '1', form.elements.order.value);
+    const tl = FAI.singleTimeline(G, S, order);
+    const v = tl.vaults, first = order[0], second = order[1], last = order[order.length - 1];
     const m = [
       ['Countdown', 2.2],
       ['All spinning', s0 + tl.spinStart + S.allsp * 0.5],
-      ['Fai2 opens', s0 + v[0].open + Math.min(0.7, S.pvdo * 0.4)],
-      ['Fai3 stops', s0 + v[1].firstStop + S.pvst],
-      ['Fai6 stops', s0 + v[4].firstStop + S.pvst * 2],
+      [`Fai${G[first].id} opens`, s0 + v[first].open + Math.min(0.7, S.pvdo * 0.4)],
+      [`Fai${G[second].id} stops`, s0 + v[second].firstStop + S.pvst],
+      [`Fai${G[last].id} stops`, s0 + v[last].firstStop + S.pvst * Math.min(2, G[last].digits.length - 1)],
       ['Finale', s0 + tl.finaleStart + S.finale * 0.5],
       ['Recap', s0 + tl.recapAt + 1.5],
     ].map(([l, t]) => [l, Math.round(t * 10) / 10]);
     const toRecap = s0 + tl.recapAt, total = toRecap + S.recap;
-    totalEl.textContent = `recap at ${toRecap.toFixed(1)} s · total ${total.toFixed(1)} s`;
+    totalEl.textContent = `order ${order.map((i) => 'Fai' + G[i].id).join(' → ')} · recap at ${toRecap.toFixed(1)} s · total ${total.toFixed(1)} s`;
     return m;
   }
   function qs(extra) {
@@ -120,7 +124,7 @@ URL parameters of <code>single.html</code>: <code>n, ora, fai2…fai6, seed, all
   }
   function card(title, desc, base, controls, M) {
     const el = document.createElement('div'); el.className = 'card';
-    const preview = M.find((x) => x[0] === 'Fai3 stops')[1];
+    const preview = M[3][1];
     el.innerHTML = `<div class="frame"><iframe src="${qs(Object.assign({ t: preview }, base))}" loading="lazy"></iframe></div>
       <div class="body"><h2>${title}</h2><p>${desc}</p>${controls || ''}<div class="links">
       <a class="play" target="_blank" href="${qs(base)}">Play full</a>
@@ -141,6 +145,7 @@ URL parameters of <code>single.html</code>: <code>n, ora, fai2…fai6, seed, all
   form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
   tform.addEventListener('submit', (e) => { e.preventDefault(); render(); });
   tform.addEventListener('input', moments);
+  form.addEventListener('input', moments);
   render();
 </script>
 </body>

@@ -22,6 +22,7 @@ about 51 seconds at 1920×1080. No build step, no server-side code. The team rec
 | `style` | visual style: `D` vault room, `A` velluto e oro, `B` candy clay, `C` night bank | `D` |
 | `set` | safe image set: `a`, `b` (designer exports), `A`, `B`, `C`, `D` (generated per style) | style default |
 | `bg` | override the background image path (`bg=` for the plain gradient) | style default |
+| `logos` | logo set: `multi` (client's multi-colour PNGs), `navy` or `red` (single-colour vector sets rebuilt from the official geometry, with the round master mark in the header) | `multi` |
 | `flat` | flat background instead of scenery: `red`, `gold`, `peach`, `crimson`, `navy` (a gradient plus a light texture; the UI skin follows the colour unless `style` is given) | – |
 | `pattern` | texture on a flat background: `x`, `dots`, `diamonds`, `none` | `x` |
 | `t` | start paused at this second (for screenshots) | – |
@@ -48,7 +49,11 @@ parameters as `index.html` plus the timings:
 | `pvdo` | per vault: door opens, coins | `2.0` |
 | `pvbb` | per vault: beat before the next spotlight | `0.5` |
 | `build`, `finale`, `transition`, `recap` | cabinets appear, light sweep with all open, fade to recap, recap hold | `1.0`, `3.0`, `1.0`, `5.0` |
+| `order` | stop order of the vaults: empty = random, seeded by `seed`; `seq` = Fai2…Fai6; or a list of game ids such as `2,6,4,3,5` | random |
 | `panel` | `0` hides the settings panel (also hidden in capture mode; `S` toggles it) | shown |
+
+The compact reels keep roughly 40% of the previous and next digit visible above and below the drawn one
+(digit pitch 100 px in a 188 px window).
 
 With the defaults the recap starts at 43.0 s and the whole thing ends at 48.0 s. The player's settings panel
 (and the gallery's timing form) show the total live while you type and rewrite the URL on Apply, so any tuned

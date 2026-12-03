@@ -5,16 +5,34 @@
   const FAI = window.FAI, C = FAI.CONFIG, E = FAI.ease;
   const el = FAI.el, u = FAI.u, tf = FAI.tf, op = FAI.op, clamp = FAI.clamp;
   const W = C.stage.w;
-  const logoSrc = (id) => `assets/img/logos/fai${id}.png`;
+  const logoSrc = (id) => FAI.logoSrc(id);
 
-  /* Absolute (scene-local) times for every vault, from the timing settings. */
-  FAI.singleTimeline = function (games, S) {
+  /* Order in which the vaults stop, as game indices. spec: '' random (seeded by the draw seed), 'seq' Fai2…Fai6,
+     or an explicit list of game ids such as '2,6,4,3,5' (missing ids are appended in sequence). */
+  FAI.singleOrder = function (games, seed, spec) {
+    spec = (spec || '').trim().toLowerCase();
+    if (spec === 'seq') return games.map((_, i) => i);
+    if (/^[2-6](\s*,\s*[2-6])*$/.test(spec)) {
+      const idx = [];
+      spec.split(',').forEach((s) => { const i = games.findIndex((g) => g.id === parseInt(s, 10)); if (i >= 0 && !idx.includes(i)) idx.push(i); });
+      games.forEach((_, i) => { if (!idx.includes(i)) idx.push(i); });
+      return idx;
+    }
+    const rng = FAI.rng(FAI.hash(`${seed}:order`));
+    const idx = games.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    return idx;
+  };
+
+  /* Absolute (scene-local) times for every vault, from the timing settings and the stop order. */
+  FAI.singleTimeline = function (games, S, order) {
+    order = order || games.map((_, i) => i);
     const R = Object.assign({}, C.reel, S.reel);
     const spinStart = S.build;
-    const vaults = [];
+    const vaults = new Array(games.length);
     let prevDoorEnd = null;
-    games.forEach((g, k) => {
-      const n = g.digits.length;
+    order.forEach((gi, k) => {
+      const g = games[gi], n = g.digits.length;
       const firstStop = k === 0 ? spinStart + S.allsp : prevDoorEnd + S.pvbb + S.pvsp;
       const spot = firstStop - S.pvsp;
       const stops = g.digits.map((_, i) => firstStop + i * S.pvst);
@@ -22,19 +40,19 @@
       const open = lastStop + R.bounceT;
       const doorEnd = open + S.pvdo;
       prevDoorEnd = doorEnd;
-      vaults.push({ spot, firstStop, stops, lastStop, open, doorEnd });
+      vaults[gi] = { spot, firstStop, stops, lastStop, open, doorEnd, rank: k };
     });
     const finaleStart = prevDoorEnd + S.pvbb;
     const end = finaleStart + S.finale;
-    return { spinStart, vaults, finaleStart, end, recapAt: end + S.transition };
+    return { spinStart, vaults, order, finaleStart, end, recapAt: end + S.transition };
   };
 
   FAI.SingleScene = class {
-    constructor(stage, games, draw, S) {
+    constructor(stage, games, draw, S, order) {
       this.games = games; this.S = S;
       const R = (this.R = Object.assign({}, C.reel, S.reel));
       const root = (this.root = el('div', 'scene single', stage));
-      const tl = (this.tl = FAI.singleTimeline(games, S));
+      const tl = (this.tl = FAI.singleTimeline(games, S, order));
 
       // seeded resting digits and coin bursts
       const rng = FAI.rng(FAI.hash(`${draw.seed}:single`));
@@ -83,7 +101,7 @@
       const openDur = Math.min(0.6, S.pvdo * 0.45);
       this.vaults.forEach((v) => {
         const t = v.t;
-        // build-in: cabinets pop in one after the other
+        // build-in: cabinets pop in one after the other (in screen order)
         const kb = E.outBack(u(local, 0.08 * v.k, S.build * 0.7));
         const active = local >= t.spot && local < t.doorEnd;
         const scale = (0.86 + 0.14 * kb) * (active ? 1 + 0.03 * E.outCubic(u(local, t.spot, S.pvsp * 0.6)) : 1);
@@ -96,7 +114,7 @@
         if (local >= t.spot) {
           glow = E.outCubic(u(local, t.spot, S.pvsp * 0.6));
           if (local >= t.doorEnd) glow = Math.max(0.22, 1 - u(local, t.doorEnd, S.pvbb + 0.3) * 0.78);
-          if (local >= tl.finaleStart) glow = 0.22 + 0.5 * Math.max(0, Math.sin((local - tl.finaleStart) * 3 - v.k * 0.6));
+          if (local >= tl.finaleStart) glow = 0.22 + 0.5 * Math.max(0, Math.sin((local - tl.finaleStart) * 3 - t.rank * 0.6));
         }
         op(v.spot, glow);
         op(v.halo, active ? glow : glow * 0.35);

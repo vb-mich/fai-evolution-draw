@@ -14,10 +14,13 @@
     return Object.assign({}, g, { digits: s.split('').map(Number) });
   });
 
-  // ---- timings (URL overrides config)
+  // ---- timings (URL overrides config) and stop order
   const S = Object.assign({}, C.single);
   const TIMING_KEYS = ['build', 'allsp', 'pvsp', 'pvst', 'pvdo', 'pvbb', 'finale', 'transition', 'recap'];
   TIMING_KEYS.forEach((k) => { if (q.has(k) && !isNaN(parseFloat(q.get(k)))) S[k] = Math.max(0, parseFloat(q.get(k))); });
+  const orderSpec = q.get('order') != null ? q.get('order') : C.single.order;
+  const order = FAI.singleOrder(games, draw.seed, orderSpec);
+  const orderText = order.map((i) => 'Fai' + games[i].id).join(' → ');
 
   // ---- look
   const env = FAI.readEnv(q);
@@ -33,21 +36,25 @@
       const k = inp.name;
       if (TIMING_KEYS.includes(k)) inp.value = S[k];
       else if (k === 'seed') inp.value = draw.seed;
+      else if (k === 'order') inp.value = orderSpec || '';
       else if (k === 'n') inp.value = draw.n;
       else if (k === 'ora') inp.value = draw.time;
       else if (k === 'style') inp.value = env.flat ? '' : env.styleKey;
       else if (k === 'flat') inp.value = env.flatKey || '';
       else if (k === 'pattern') inp.value = q.get('pattern') || '';
+      else if (k === 'logos') inp.value = env.logos === 'multi' ? '' : env.logos;
       else if (k.startsWith('fai')) inp.value = games.find((g) => 'fai' + g.id === k).digits.join('');
     });
     const totalEl = panel.querySelector('[data-total]');
     const updateTotal = () => {
       const s2 = Object.assign({}, S);
       TIMING_KEYS.forEach((k) => { const v = parseFloat(panel.querySelector(`[name=${k}]`).value); if (!isNaN(v)) s2[k] = Math.max(0, v); });
-      const tl = FAI.singleTimeline(games, s2);
+      const seedNow = panel.querySelector('[name=seed]').value || '1';
+      const ord = FAI.singleOrder(games, seedNow, panel.querySelector('[name=order]').value);
+      const tl = FAI.singleTimeline(games, s2, ord);
       const start = T.countdown - T.overlap;
       const toRecap = start + tl.recapAt, total = toRecap + s2.recap;
-      totalEl.textContent = `scene ends ${(start + tl.end).toFixed(1)} s · recap at ${toRecap.toFixed(1)} s · total ${total.toFixed(1)} s`;
+      totalEl.textContent = `order ${ord.map((i) => games[i].id).join(' → ')} · recap at ${toRecap.toFixed(1)} s · total ${total.toFixed(1)} s`;
     };
     panel.addEventListener('input', updateTotal);
     updateTotal();
@@ -62,7 +69,7 @@
   }
 
   // ---- preload logos (the cabinet is procedural) and the background
-  const jobs = games.map((g) => FAI.loadImage(`assets/img/logos/fai${g.id}.png`));
+  const jobs = games.map((g) => FAI.loadImage(FAI.logoSrc(g.id)));
   if (env.style.bg) jobs.push(FAI.loadImage(env.style.bg).catch((e) => { console.warn(e.message + ' (using gradient)'); env.style.bg = null; }));
   Promise.all(jobs.concat([document.fonts ? document.fonts.ready : Promise.resolve()]))
     .then(build)
@@ -74,7 +81,7 @@
     const scenes = [];
     const cd = new FAI.CountdownScene(stage, draw, games);
     scenes.push({ s: cd, start: 0, dur: cd.dur });
-    const single = new FAI.SingleScene(stage, games, draw, S);
+    const single = new FAI.SingleScene(stage, games, draw, S, order);
     const sStart = cd.dur - T.overlap;
     scenes.push({ s: single, start: sStart, dur: single.tl.end + S.transition });
     const rc = new FAI.RecapScene(stage, draw, games);
@@ -99,7 +106,7 @@
       }
       if (env.debug) {
         hud.textContent = `t ${t.toFixed(2)} / ${total.toFixed(2)} s   ${clock.paused ? 'paused' : 'playing'}   mode ${clock.mode}   single-scene   ` +
-          `allsp ${S.allsp} pvsp ${S.pvsp} pvst ${S.pvst} pvdo ${S.pvdo} pvbb ${S.pvbb}   seed ${draw.seed}`;
+          `allsp ${S.allsp} pvsp ${S.pvsp} pvst ${S.pvst} pvdo ${S.pvdo} pvbb ${S.pvbb}   order ${orderText}   seed ${draw.seed}`;
       }
     }
     function frame() { render(clock.now()); if (clock.mode === 'live') requestAnimationFrame(frame); }
@@ -123,7 +130,7 @@
     });
 
     window.__fai = {
-      clock, total, games, draw, timings: S, timeline: single.tl,
+      clock, total, games, draw, timings: S, order, timeline: single.tl,
       scenes: scenes.map(({ start, dur }) => ({ start, dur })),
       render: () => render(clock.now()),
       seek: (t) => { clock.seek(t); render(clock.now()); },

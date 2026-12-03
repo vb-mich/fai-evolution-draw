@@ -12,9 +12,20 @@
     if (q.has('bg')) style.bg = q.get('bg') || null;
     if (flat) style.bg = null;
     const pattern = (q.get('pattern') || (flat ? 'x' : 'none')).toLowerCase();
-    document.body.className = 'style-' + styleKey + (flat ? ' flat flat-' + flatKey : '');
-    return { styleKey, style, flat, flatKey, pattern, debug: q.get('debug') === '1' };
+    let logos = (q.get('logos') || 'multi').toLowerCase();
+    if (!['multi', 'navy', 'red'].includes(logos)) { console.warn('unknown logo set ' + logos); logos = 'multi'; }
+    FAI.logoSet = logos;
+    document.body.className = 'style-' + styleKey + (flat ? ' flat flat-' + flatKey : '') + ' logos-' + logos;
+    return { styleKey, style, flat, flatKey, pattern, logos, debug: q.get('debug') === '1' };
   };
+
+  /* Logo sets: 'multi' = the client's multi-colour PNGs; 'navy' / 'red' = single-colour vector sets built from the
+     official Fai3/Fai4 geometry (tools/make_logos.py), with the round master mark. */
+  FAI.logoSet = 'multi';
+  FAI.logoSrc = (id) => (FAI.logoSet === 'multi' ? `assets/img/logos/fai${id}.png` : `assets/img/logos/${FAI.logoSet}/fai${id}.svg`);
+  FAI.masterLogoHTML = () => (FAI.logoSet === 'multi'
+    ? '<img src="assets/img/logos/fai-wordmark-white.svg" alt="Fai">'
+    : `<img class="badge" src="assets/img/logos/${FAI.logoSet}/master.svg" alt="Fai">`);
 
   FAI.mountBackground = function (stage, env) {
     const bg = FAI.el('div', 'bg', stage);
