@@ -101,6 +101,12 @@ assets/img/       logos (client), safes-a/-b (client exports, 2× upscaled), saf
                   bg/ (generated backgrounds), legal/ (official ADM, 18+, Gioca Senza Esagerare SVGs)
 ```
 
+## Final recap
+
+The winning numbers are shown as ivory lottery balls with the cabinets' gold rim (104 px, digit 68 px). The digit
+takes the logo set's colour: navy with `logos=multi` or `logos=navy`, red with `logos=red` (CSS token `--ball-ink`). Rows appear top to
+bottom, each ball drops in with a small bounce 60 ms after the previous one, then a light sweep crosses the board.
+
 ## Known gaps / to confirm with the client
 
 - Client logos and safes were delivered at low resolution (132 px logos, ~230 px safes) and are upscaled 2–3×;

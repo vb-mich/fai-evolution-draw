@@ -285,7 +285,13 @@ body.style-B .spot, body.flat-peach .spot { mix-blend-mode: multiply;
 .recap-head { position: absolute; left: 0; right: 0; height: 60px; }
 .recap-head .rh { position: absolute; top: 0; text-align: center; color: var(--ink); font: 700 36px/1 'Fredoka'; text-shadow: 0 2px 4px rgba(0,0,0,.35); }
 .recap-head .rh i { display: block; margin: 6px auto 0; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 14px solid var(--gold); }
-.recap-row { position: absolute; left: 0; right: 0; height: 96px; transform-origin: center; }
-.recap-logo { position: absolute; filter: drop-shadow(0 6px 12px rgba(0,0,0,.45)); }
-.recap-tile { position: absolute; top: 0; border-radius: 24px; background: var(--tile); color: var(--digit); font: 700 70px 'Fredoka'; text-align: center;
-  box-shadow: inset 0 0 0 4px var(--gold2), inset 0 0 0 6px rgba(255,255,255,.25), 0 10px 20px rgba(0,0,0,.4); }
+.recap-row { position: absolute; left: 0; right: 0; height: 104px; }
+.recap-logo { position: absolute; filter: drop-shadow(0 6px 12px rgba(0,0,0,.45)); transform-origin: center; }
+/* ivory lottery ball with the cabinets' gold rim; the digit follows the logo set (navy by default, red with the red logos) */
+:root { --ball-ink: #153D8A; }
+body.logos-red { --ball-ink: #E8401F; }
+.recap-ball { position: absolute; top: 0; width: 104px; height: 104px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: var(--ball-ink); font: 700 68px/1 'Fredoka'; transform-origin: center;
+  background: radial-gradient(circle at 36% 30%, #ffffff 0, #fff8ea 45%, #e9d8b6 100%);
+  box-shadow: inset 0 0 0 5px var(--gold2), inset 0 0 0 9px var(--gold), inset -8px -12px 20px rgba(0,0,0,.2), 0 16px 22px rgba(0,0,0,.45); }
+.recap-ball span { position: relative; }

@@ -281,33 +281,49 @@
     constructor(stage, draw, games) {
       const root = (this.root = el('div', 'scene recap', stage));
       this.title = el('div', 'recap-title', root, FAI.fmt(C.texts.recapTitle, { n: draw.n, t: draw.time }));
-      const tile = 96, gap = 18, logoW = 170, x0 = 500, y0 = 275, rowH = 114;
-      const tx = (j) => x0 + logoW + 44 + j * (tile + gap);
+      // winning numbers as ivory lottery balls with a gold rim; the digit takes the logo colour (CSS --ball-ink)
+      const ball = 104, gap = 16, logoW = 170, x0 = 500, y0 = 262, rowH = 118;
+      const tx = (j) => x0 + logoW + 44 + j * (ball + gap);
       this.head = el('div', 'recap-head', root);
       for (let j = 0; j < 6; j++) {
         const h = el('div', 'rh', this.head, `<span>${j + 1}°</span><i></i>`);
-        h.style.left = tx(j) + 'px'; h.style.width = tile + 'px';
+        h.style.left = tx(j) + 'px'; h.style.width = ball + 'px';
       }
-      this.head.style.top = (y0 - 70) + 'px';
+      this.head.style.top = (y0 - 64) + 'px';
       this.rows = games.map((g, i) => {
-        const row = el('div', 'recap-row', root); row.style.top = (y0 + i * rowH) + 'px';
+        const row = el('div', 'recap-row', root); row.style.top = (y0 + i * rowH) + 'px'; row.style.height = ball + 'px';
         const lg = el('img', 'recap-logo', row); lg.src = logoSrc(g.id);
-        lg.style.left = x0 + 'px'; lg.style.width = logoW + 'px'; lg.style.top = ((tile - logoW * 207 / 396) / 2) + 'px';
-        g.digits.forEach((d, j) => {
-          const t = el('div', 'recap-tile', row, d);
-          Object.assign(t.style, { left: tx(j) + 'px', width: tile + 'px', height: tile + 'px', lineHeight: tile + 'px' });
+        lg.style.left = x0 + 'px'; lg.style.width = logoW + 'px'; lg.style.top = ((ball - logoW * 207 / 396) / 2) + 'px';
+        const balls = g.digits.map((d, j) => {
+          const b = el('div', 'recap-ball', row, `<span>${d}</span>`);
+          b.style.left = tx(j) + 'px';
+          return b;
         });
-        return row;
+        return { el: row, logo: lg, balls };
       });
+      this.sweep = el('div', 'sweep', root);
+      this.sweepAt = 0.35 + (games.length - 1) * 0.14 + 0.9;
     }
     render(local) {
       const kt = E.outCubic(u(local, 0.1, 0.5));
       tf(this.title, 0, -30 * (1 - kt)); op(this.title, kt);
       op(this.head, E.outCubic(u(local, 0.3, 0.4)));
       this.rows.forEach((r, i) => {
-        const k = E.outBack(u(local, 0.35 + i * 0.14, 0.45));
-        tf(r, 0, 30 * (1 - k), 0.85 + 0.15 * k); op(r, k);
+        const start = 0.35 + i * 0.14;
+        const k = E.outBack(u(local, start, 0.45));
+        tf(r.logo, 0, 20 * (1 - k), 0.85 + 0.15 * k); op(r.logo, k);
+        // each ball drops in with a small bounce, 60 ms after the previous one
+        r.balls.forEach((b, j) => {
+          const kb = E.outBack(u(local, start + 0.1 + j * 0.06, 0.5));
+          const drop = -34 * (1 - kb);
+          tf(b, 0, drop, 0.55 + 0.45 * kb); op(b, kb);
+          b.style.boxShadow = `inset 0 0 0 5px var(--gold2), inset 0 0 0 9px var(--gold), inset -8px -12px 20px rgba(0,0,0,.2), 0 ${(6 + 10 * kb).toFixed(1)}px ${(8 + 14 * kb).toFixed(1)}px rgba(0,0,0,${(0.2 + 0.25 * kb).toFixed(3)})`;
+        });
       });
+      // one light sweep across the board once every row is in
+      const kf = u(local, this.sweepAt, 1.0);
+      FAI.show(this.sweep, kf > 0 && kf < 1);
+      if (kf > 0 && kf < 1) { tf(this.sweep, -400 + (W + 800) * E.inOutCubic(kf), 0); op(this.sweep, Math.sin(kf * Math.PI)); }
     }
   };
 })();
