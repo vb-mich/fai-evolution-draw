@@ -8,20 +8,10 @@
   const FAI = window.FAI, C = FAI.CONFIG, T = C.timing;
   const q = new URLSearchParams(location.search);
 
-  // ---- draw data
-  const draw = {
-    n: q.get('n') || C.demo.n,
-    time: q.get('ora') || q.get('time') || C.demo.time,
-    seed: q.get('seed') || '1',
-  };
-  const games = C.games.map((g) => {
-    let s = (q.get('fai' + g.id) || C.demo.combos[g.id] || '').replace(/\D/g, '');
-    if (s.length !== g.id) {
-      console.warn(`fai${g.id}: expected ${g.id} digits, got "${s}"`);
-      s = (s + '0'.repeat(g.id)).slice(0, g.id);
-    }
-    return Object.assign({}, g, { digits: s.split('').map(Number) });
-  });
+  // ---- draw data: random seed and combinations unless given
+  const { draw, games } = FAI.readDraw(q);
+  const rollP = FAI.readRoll(q);
+  if (rollP != null) C.rollback.p = rollP;   // roll=<percent>: roll-back chance per game
 
   // ---- style (optionally on a flat gradient background), layout
   const env = FAI.readEnv(q);
@@ -49,6 +39,7 @@
       .catch(() => { console.warn(`${setDef.dir} has no base.png, falling back to set b`); return load(`assets/img/safes-b/safe${g.id}.png`); })
       .then((im) => (images.safe[g.id] = im)));
     jobs.push(load(FAI.logoSrc(g.id)).then((im) => (images.logo[g.id] = im)));
+    jobs.push(FAI.loadCoinStash(g.id));
   });
   if (style.bg) jobs.push(load(style.bg).catch((e) => { console.warn(e.message + ' (using gradient)'); style.bg = null; }));
   Promise.all(jobs.concat([document.fonts ? document.fonts.ready : Promise.resolve()]))
@@ -86,6 +77,7 @@
     if (debug) stage.classList.add('debug');
     const hud = document.getElementById('hud');
     FAI.show(hud, debug);
+    const endbar = FAI.endBar();
 
     // ---- clock
     const clock = new FAI.Clock({
@@ -104,6 +96,7 @@
         if (on) s.render(local, t);
       }
       strip.render(t, rcStart + 0.1);
+      if (endbar) FAI.show(endbar, clock.mode === 'live' && t >= total);
       if (debug) {
         hud.textContent = `t ${t.toFixed(2)} / ${total.toFixed(2)} s   ${clock.paused ? 'paused' : 'playing'}   ` +
           `mode ${clock.mode}   speed ${clock.speed}   layout ${layout}   style ${styleKey} set ${safeSet}${flat ? ' flat ' + flatKey + ' pattern ' + pattern : ''}   seed ${draw.seed}`;
@@ -117,6 +110,7 @@
 
     // ---- keyboard (live mode)
     addEventListener('keydown', (e) => {
+      if (e.target && /INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
       if (e.key === ' ') { clock.toggle(); e.preventDefault(); }
       else if (e.key === 'ArrowRight') clock.seek(clock.now() + (e.shiftKey ? 5 : 1));
       else if (e.key === 'ArrowLeft') clock.seek(clock.now() - (e.shiftKey ? 5 : 1));

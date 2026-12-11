@@ -17,8 +17,15 @@
       // local timeline
       const tl = (this.tl = {});
       tl.spinStart = T.enter + T.spinDelay;
-      tl.stops = game.digits.map((_, i) => tl.spinStart + T.spinBase + i * T.stagger);
-      tl.lastStop = tl.stops[n - 1];
+      // reels stop left to right; in some games one reel seems to land a digit past its number and rolls back,
+      // which adds the roll-back time to that game's stop sequence (seeded per draw and game)
+      const rng = FAI.rng(FAI.hash(`${draw.seed}:${game.id}`));
+      const sps = game.digits.map(() => FAI.stopParams(rng, R.stop));
+      const rps = game.digits.map(() => FAI.rollParams(rng, C.rollback));   // per reel: roll-back or null
+      tl.stops = []; tl.lands = [];
+      let ts = tl.spinStart + T.spinBase;
+      game.digits.forEach((_, i) => { tl.stops[i] = ts; tl.lands[i] = ts + (rps[i] ? rps[i].hold + rps[i].T : 0); ts = tl.lands[i] + T.stagger; });
+      tl.lastStop = tl.lands[n - 1];
       tl.lockStart = tl.lastStop + R.bounceT;
       tl.stampStart = tl.lockStart + T.lock;
       tl.openStart = isDoor ? tl.stampStart + T.stamp : tl.lockStart + T.lock;
@@ -27,9 +34,9 @@
       tl.end = tl.exitStart + T.exit;
       tl.pillAt = isDoor ? tl.stampStart + T.stamp - 0.1 : tl.end - 0.1;
 
-      const rng = FAI.rng(FAI.hash(`${draw.seed}:${game.id}`));
       this.motions = game.digits.map((d, i) => new FAI.ReelMotion({
-        start: tl.spinStart, stop: tl.stops[i], target: d, startDigit: Math.floor(rng() * 10), cfg: R }));
+        start: tl.spinStart, stop: tl.stops[i], target: d, startDigit: Math.floor(rng() * 10), cfg: R,
+        sp: sps[i], rp: rps[i] }));
 
       // cabinet
       const wrap = (this.wrap = el('div', 'safe-wrap', root));
@@ -85,7 +92,7 @@
       this.reels.forEach((reel, i) => {
         const m = this.motions[i];
         reel.set(m.pos(local), m.speed(local), R.cruise);
-        const sinceStop = local - tl.stops[i];
+        const sinceStop = local - tl.lands[i];
         reel.setFlash(sinceStop >= 0 ? Math.max(0, 1 - sinceStop / 0.45) : 0);
         reel.setLocked(sinceStop >= 0);
         const inLock = local >= tl.lockStart && local < (isDoor ? tl.stampStart + 0.2 : tl.exitStart);

@@ -1,0 +1,67 @@
+[
+ {
+  "out": "out/coins/seamed-2.png",
+  "ref": [
+   "out/coins/shifted-2.png"
+  ],
+  "mask": "out/coins/mask-2.png",
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "quality": "high",
+  "background": "transparent",
+  "n": 1,
+  "prompt": "Fill the masked vertical band in the middle of the image by continuing the pile of glossy cartoon gold coins seamlessly from the coins on its left and right: same coin size, same stack style, same lighting, same pile height profile, so the result reads as one continuous pile with no visible join. Keep the area above the pile fully transparent, draw nothing but coins, no gems, no text, no glow."
+ },
+ {
+  "out": "out/coins/seamed-3.png",
+  "ref": [
+   "out/coins/shifted-3.png"
+  ],
+  "mask": "out/coins/mask-3.png",
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "quality": "high",
+  "background": "transparent",
+  "n": 1,
+  "prompt": "Fill the masked vertical band in the middle of the image by continuing the pile of glossy cartoon gold coins seamlessly from the coins on its left and right: same coin size, same stack style, same lighting, same pile height profile, so the result reads as one continuous pile with no visible join. Keep the area above the pile fully transparent, draw nothing but coins, no gems, no text, no glow."
+ },
+ {
+  "out": "out/coins/seamed-4.png",
+  "ref": [
+   "out/coins/shifted-4.png"
+  ],
+  "mask": "out/coins/mask-4.png",
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "quality": "high",
+  "background": "transparent",
+  "n": 1,
+  "prompt": "Fill the masked vertical band in the middle of the image by continuing the pile of glossy cartoon gold coins seamlessly from the coins on its left and right: same coin size, same stack style, same lighting, same pile height profile, so the result reads as one continuous pile with no visible join. Keep the area above the pile fully transparent, draw nothing but coins, no gems, no text, no glow."
+ },
+ {
+  "out": "out/coins/seamed-5.png",
+  "ref": [
+   "out/coins/shifted-5.png"
+  ],
+  "mask": "out/coins/mask-5.png",
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "quality": "high",
+  "background": "transparent",
+  "n": 1,
+  "prompt": "Fill the masked vertical band in the middle of the image by continuing the pile of glossy cartoon gold coins seamlessly from the coins on its left and right: same coin size, same stack style, same lighting, same pile height profile, so the result reads as one continuous pile with no visible join. Keep the area above the pile fully transparent, draw nothing but coins, no gems, no text, no glow."
+ },
+ {
+  "out": "out/coins/seamed-6.png",
+  "ref": [
+   "out/coins/shifted-6.png"
+  ],
+  "mask": "out/coins/mask-6.png",
+  "model": "gpt-image-2.6-flare",
+  "size": "1536x1024",
+  "quality": "high",
+  "background": "transparent",
+  "n": 1,
+  "prompt": "Fill the masked vertical band in the middle of the image by continuing the pile of glossy cartoon gold coins seamlessly from the coins on its left and right: same coin size, same stack style, same lighting, same pile height profile, so the result reads as one continuous pile with no visible join. Keep the area above the pile fully transparent, draw nothing but coins, no gems, no text, no glow."
+ }
+]

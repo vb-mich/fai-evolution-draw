@@ -12,16 +12,19 @@
   h1 { margin: 0 0 6px; font: 700 30px 'Fredoka'; }
   header p { margin: 0 0 6px; color: #b9afa3; max-width: 900px; }
   header a { color: #ffb14a; font-weight: 700; }
-  .params { display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 14px 40px 6px; align-items: end; }
-  .params label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #b9afa3; }
+  .params { display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 10px 40px 4px; align-items: end; }
+  .params label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #b9afa3; cursor: default; }
+  .params label > span { white-space: nowrap; }
   .params input, .params select { background: #241f1b; color: #fff; border: 1px solid #3a322c; border-radius: 6px; padding: 6px 8px; font: 600 14px 'Nunito'; }
-  .params input[type=text] { width: 110px; }
-  .params input[type=number] { width: 84px; }
+  .params input[type=text] { width: 120px; }
+  .params input[type=number] { width: 92px; }
   .params button { background: #e8431f; color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: 700 14px 'Nunito'; cursor: pointer; }
-  .group { padding: 4px 40px 0; font: 700 12px 'Nunito'; letter-spacing: .08em; text-transform: uppercase; color: #8f857a; }
-  .total { margin: 6px 40px 0; display: inline-block; padding: 6px 10px; border-radius: 6px; background: rgba(246,200,76,.14); color: #ffe39a; font-weight: 700; font-size: 13px; }
+  .params button.alt { background: #153D8A; }
+  .group { padding: 10px 40px 0; font: 700 12px 'Nunito'; letter-spacing: .08em; text-transform: uppercase; color: #8f857a; }
+  .total { margin: 8px 40px 0; display: inline-block; padding: 6px 10px; border-radius: 6px; background: rgba(246,200,76,.14); color: #ffe39a; font-weight: 700; font-size: 13px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 22px; padding: 18px 40px 40px; }
   .card { background: #1d1916; border: 1px solid #2d2722; border-radius: 14px; overflow: hidden; }
+  .card.first { border-color: #e8431f; box-shadow: 0 0 0 1px #e8431f; }
   .card .frame { position: relative; aspect-ratio: 16/9; background: #000; }
   .card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
   .card .body { padding: 12px 16px 14px; }
@@ -31,100 +34,106 @@
   .links a.play { background: #e8431f; }
   .note { padding: 0 40px 30px; color: #8f857a; font-size: 13px; max-width: 900px; }
   kbd { background: #2b2520; border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+  #tip { position: fixed; z-index: 99; max-width: 320px; padding: 8px 10px; border-radius: 8px; background: #fff8ea; color: #2a1a10; font: 600 13px/1.4 'Nunito'; box-shadow: 0 8px 20px rgba(0,0,0,.45); pointer-events: none; }
 </style>
 </head>
 <body>
 <header>
   <h1>Fai Evolution – single scene, style alternatives</h1>
-  <p>All five vaults on one screen: twenty reels spin together, vaults stop one after the other in a random order (seeded by the draw seed, or forced with the Order field) under a spotlight, each door opens with coins, then the recap. Every card is the same engine with a different skin, paused while the second vault is stopping. The timings below apply to every card and to the links.</p>
-  <p><a href="gallery.html">Back to the one-vault-at-a-time gallery</a></p>
+  <p>All five vaults on one screen. Reels start one after the other with a loading nudge, spin, then slow into a long readable crawl; the vault about to fix its combination grows and lights up just before its reels land, each with a jump of its own; now and then a reel seems to land one digit past its number and slowly rolls back onto it; the door opens with coins; then the recap. Every card is the same engine with a different skin, paused on the second vault. The numbers are drawn at random for every visit of this page; the mechanics and timings below apply to every card.</p>
+  <p><a href="gallery.html">Go to the one-vault-at-a-time gallery</a></p>
 </header>
+<div class="group">Draw</div>
 <form class="params" id="params">
-  <label>Draw n. <input type="text" name="n" value="110"></label>
-  <label>Time <input type="text" name="ora" value="10:04"></label>
-  <label>Fai2 <input type="text" name="fai2" value="30" maxlength="2"></label>
-  <label>Fai3 <input type="text" name="fai3" value="586" maxlength="3"></label>
-  <label>Fai4 <input type="text" name="fai4" value="0687" maxlength="4"></label>
-  <label>Fai5 <input type="text" name="fai5" value="35900" maxlength="5"></label>
-  <label>Fai6 <input type="text" name="fai6" value="150227" maxlength="6"></label>
-  <label>Seed <input type="text" name="seed" value="1"></label>
-  <label title="Stop order: empty = random by seed, seq = Fai2…Fai6, or a list like 2,6,4,3,5">Order <input type="text" name="order" value="" placeholder="random"></label>
-  <label>Logos <select name="logos"><option value="">Multi-colour</option><option value="navy">Dark blue</option><option value="red">Red</option></select></label>
+  <label data-tip="Shown in the header plate as ESTRAZIONE N."><span>Draw number</span><input type="text" name="n" value="110"></label>
+  <label data-tip="Shown in the header plate next to the draw number."><span>Draw time</span><input type="text" name="ora" value="10:04"></label>
+  <label data-tip="Ordered: all five vaults start spinning together. Random: the vaults start one after the other in a random order, with a random gap between them."><span>Start mechanic</span><select name="start"><option value="ordered">Ordered</option><option value="random">Random</option></select></label>
+  <label data-tip="Ordered: the vaults stop from Fai2 to Fai6. Follow start: they stop in the same order they started. Random: a random order, independent of the start."><span>Stop mechanic</span><select name="stop"><option value="ordered">Ordered</option><option value="follow">Follow start</option><option value="random">Random</option></select></label>
+  <label data-tip="Chance, per reel, to seem to land one digit past its number, rest, then roll back onto it (roll). Each roll-back adds 0.7–1.4 s to the draw (at 15% about three per draw). 0 switches it off."><span>Roll-back chance (%)</span><input type="number" name="roll" step="5" min="0" max="100" value="15"></label>
+  <button type="button" class="alt" id="newdraw" data-tip="Draws new random numbers and a new animation for all cards.">Nuova estrazione</button>
 </form>
 <div class="group">Timings (seconds)</div>
 <form class="params" id="timings">
-  <label title="All twenty reels spin before the first stop">allsp <input type="number" name="allsp" step="0.1" min="0" value="3.5"></label>
-  <label title="Per vault: spotlight moves and settles">pvsp <input type="number" name="pvsp" step="0.1" min="0" value="1.5"></label>
-  <label title="Per vault: interval between reel stops">pvst <input type="number" name="pvst" step="0.05" min="0" value="0.7"></label>
-  <label title="Per vault: door opens, coins">pvdo <input type="number" name="pvdo" step="0.1" min="0" value="2"></label>
-  <label title="Per vault: beat before the next spotlight">pvbb <input type="number" name="pvbb" step="0.1" min="0" value="0.5"></label>
-  <label title="All open, light sweep">finale <input type="number" name="finale" step="0.1" min="0" value="3"></label>
-  <label title="Recap hold">recap <input type="number" name="recap" step="0.5" min="0" value="5"></label>
+  <label data-tip="How long all reels spin at full speed before the first vault starts slowing down (allsp)."><span>Fast spin before the first slow-down</span><input type="number" name="allsp" step="0.1" min="0" value="3"></label>
+  <label data-tip="The slow, readable rolling before each reel stops: this is where the player sees the almost-complete combinations (crawl). Varies a little per reel."><span>Slow rolling before each stop</span><input type="number" name="crawl" step="0.1" min="0" value="4"></label>
+  <label data-tip="Time between one reel landing and the next inside the same vault, left to right (pvst)."><span>Interval between reel stops</span><input type="number" name="pvst" step="0.05" min="0" value="0.7"></label>
+  <label data-tip="The vault lights up and grows this long before its first reel lands (pvsp)."><span>Spotlight lead before the first stop</span><input type="number" name="pvsp" step="0.1" min="0" value="0.6"></label>
+  <label data-tip="Door swing and coin burst after the last reel of a vault lands (pvdo)."><span>Door and coins</span><input type="number" name="pvdo" step="0.1" min="0" value="1.4"></label>
+  <label data-tip="Pause after a vault's door moment before the next vault lands (pvbb)."><span>Pause between vaults</span><input type="number" name="pvbb" step="0.1" min="0" value="0.4"></label>
+  <label data-tip="Random start only: average gap between one vault starting to spin and the next (startGap)."><span>Random start gap</span><input type="number" name="startGap" step="0.1" min="0" value="0.9"></label>
+  <label data-tip="All five open: the light sweeps across the board before the recap (finale)."><span>Finale</span><input type="number" name="finale" step="0.1" min="0" value="3"></label>
+  <label data-tip="How long the final recap stays on screen (recap)."><span>Recap hold</span><input type="number" name="recap" step="0.5" min="0" value="5"></label>
   <button type="submit">Apply</button>
 </form>
 <div class="total" id="total"></div>
 <div class="grid" id="grid"></div>
-<p class="note">Keyboard in the player: <kbd>space</kbd> pause, <kbd>←</kbd>/<kbd>→</kbd> ±1 s (<kbd>shift</kbd> ±5 s), <kbd>,</kbd>/<kbd>.</kbd> frame step, <kbd>0</kbd> countdown, <kbd>1</kbd>–<kbd>5</kbd> jump to a vault's spotlight, <kbd>6</kbd> recap, <kbd>R</kbd> restart, <kbd>S</kbd> settings panel, <kbd>D</kbd> debug overlay.
-URL parameters of <code>single.html</code>: <code>n, ora, fai2…fai6, seed, allsp, pvsp, pvst, pvdo, pvbb, build, finale, transition, recap, style, flat, pattern, bg, panel, speed, t, debug, mode=capture&amp;fps=60</code>.</p>
+<div id="tip" hidden></div>
+<p class="note">Keyboard in the player: <kbd>space</kbd> pause, <kbd>←</kbd>/<kbd>→</kbd> ±1 s (<kbd>shift</kbd> ±5 s), <kbd>,</kbd>/<kbd>.</kbd> frame step, <kbd>0</kbd> countdown, <kbd>1</kbd>–<kbd>5</kbd> jump to a vault's spotlight, <kbd>6</kbd> recap, <kbd>R</kbd> restart, <kbd>S</kbd> settings panel, <kbd>D</kbd> debug overlay. At the end of the draw the player offers "Nuova estrazione" (new numbers) and "Ripeti estrazione" (same draw again).
+URL parameters of <code>single.html</code>: <code>n, ora, seed, start, stop, roll, allsp, crawl, pvsp, pvst, pvdo, pvbb, startGap, reelGap, build, finale, transition, recap, style, flat, pattern, bg, logos, panel, speed, t, debug, mode=capture&amp;fps=60</code>.</p>
 
 <script src="js/util.js"></script>
 <script src="js/config.js"></script>
+<script src="js/reel.js"></script>
 <script src="js/scene-single.js"></script>
 <script>
   const C = FAI.CONFIG, T = C.timing;
+  const FLATS = [['red', 'Rosso – like the current video'], ['gold', 'Warm golden'], ['peach', 'Peach'], ['crimson', 'Deep crimson velvet'], ['navy', 'Navy and teal']];
+  const PATTERNS = [['x', 'Soft x'], ['dots', 'Dots'], ['diamonds', 'Diamonds'], ['none', 'No texture']];
   const STYLES = [
-    { key: 'D', name: 'D · Vault room', desc: 'Golden vault room, gold cabinets with colour-coded doors. Reference option.' },
+    { key: 'D', name: 'D · Vault room', desc: 'Golden vault room, gold cabinets with colour-coded doors.' },
     { key: 'A', name: 'A · Velluto e oro', desc: 'Deep crimson velvet theatre, gold cabinets, ivory tiles.' },
     { key: 'B', name: 'B · Candy clay', desc: 'Cream and peach, coral cabinets, white tiles.' },
     { key: 'C', name: 'C · Night bank', desc: 'Navy and teal vault, red cabinets with gold rims, gold digits.' },
   ];
-  const FLATS = [['red', 'Rosso – like the current video'], ['gold', 'Warm golden'], ['peach', 'Peach'], ['crimson', 'Deep crimson velvet'], ['navy', 'Navy and teal']];
-  const PATTERNS = [['x', 'Soft x'], ['dots', 'Dots'], ['diamonds', 'Diamonds'], ['none', 'No texture']];
-  const TIMING_KEYS = ['allsp', 'pvsp', 'pvst', 'pvdo', 'pvbb', 'finale', 'recap'];
+  const TIMING_KEYS = ['allsp', 'crawl', 'pvst', 'pvsp', 'pvdo', 'pvbb', 'startGap', 'finale', 'recap'];
   const form = document.getElementById('params'), tform = document.getElementById('timings'), grid = document.getElementById('grid'), totalEl = document.getElementById('total');
   let flatSel = { flat: 'red', pattern: 'x' };
+  let seed = newSeed();
+  function newSeed() { return String(100000 + Math.floor(Math.random() * 900000)); }
 
   function settings() {
     const S = Object.assign({}, C.single);
     TIMING_KEYS.forEach((k) => { const v = parseFloat(tform.elements[k].value); if (!isNaN(v)) S[k] = Math.max(0, v); });
+    S.start = form.elements.start.value; S.stop = form.elements.stop.value;
+    const r = parseFloat(form.elements.roll.value); if (!isNaN(r)) S.roll = Math.min(100, Math.max(0, r));
     return S;
   }
   function games() {
     return C.games.map((g) => {
-      let s = (form.elements['fai' + g.id].value || '').replace(/\D/g, '');
-      s = (s + '0'.repeat(g.id)).slice(0, g.id);
-      return Object.assign({}, g, { digits: s.split('').map(Number) });
+      const rng = FAI.rng(FAI.hash(`${seed}:draw:${g.id}`));
+      return Object.assign({}, g, { digits: Array.from({ length: g.id }, () => Math.floor(rng() * 10)) });
     });
   }
   function moments() {
     const S = settings(), G = games(), s0 = T.countdown - T.overlap;
-    const order = FAI.singleOrder(G, form.elements.seed.value || '1', form.elements.order.value);
-    const tl = FAI.singleTimeline(G, S, order);
-    const v = tl.vaults, first = order[0], second = order[1], last = order[order.length - 1];
+    const tl = FAI.singleTimeline(G, S, seed, '');
+    const v = tl.vaults, o = tl.orders.stopOrder, first = o[0], second = o[1], last = o[o.length - 1];
     const m = [
       ['Countdown', 2.2],
-      ['All spinning', s0 + tl.spinStart + S.allsp * 0.5],
-      [`Fai${G[first].id} opens`, s0 + v[first].open + Math.min(0.7, S.pvdo * 0.4)],
-      [`Fai${G[second].id} stops`, s0 + v[second].firstStop + S.pvst],
-      [`Fai${G[last].id} stops`, s0 + v[last].firstStop + S.pvst * Math.min(2, G[last].digits.length - 1)],
+      ['All spinning', s0 + tl.spinStart + 1.6],
+      [`Fai${G[first].id} slowing`, s0 + v[first].firstStop - S.crawl * 0.5],
+      [`Fai${G[first].id} opens`, s0 + v[first].open + Math.min(0.5, S.pvdo * 0.4)],
+      [`Fai${G[second].id} landing`, s0 + v[second].firstStop + S.pvst],
+      [`Fai${G[last].id} landing`, s0 + v[last].firstStop + S.pvst * Math.min(2, G[last].digits.length - 1)],
       ['Finale', s0 + tl.finaleStart + S.finale * 0.5],
       ['Recap', s0 + tl.recapAt + 1.5],
     ].map(([l, t]) => [l, Math.round(t * 10) / 10]);
     const toRecap = s0 + tl.recapAt, total = toRecap + S.recap;
-    totalEl.textContent = `order ${order.map((i) => 'Fai' + G[i].id).join(' → ')} · recap at ${toRecap.toFixed(1)} s · total ${total.toFixed(1)} s`;
+    const ord = (a) => a.map((i) => 'Fai' + G[i].id).join(' → ');
+    totalEl.textContent = `seed ${seed} · start ${ord(tl.orders.startOrder)} · stop ${ord(tl.orders.stopOrder)} · recap at ${toRecap.toFixed(1)} s · total ${total.toFixed(1)} s`;
     return m;
   }
   function qs(extra) {
     const p = new URLSearchParams();
     for (const [k, v] of new FormData(form)) if (String(v).trim()) p.set(k, String(v).trim());
     for (const [k, v] of new FormData(tform)) if (String(v).trim()) p.set(k, String(v).trim());
-    p.set('panel', '0');
+    p.set('seed', seed); p.set('panel', '0');
     for (const k in extra) p.set(k, extra[k]);
     return 'single.html?' + p.toString();
   }
-  function card(title, desc, base, controls, M) {
-    const el = document.createElement('div'); el.className = 'card';
-    const preview = M[3][1];
+  function card(title, desc, base, controls, M, first) {
+    const el = document.createElement('div'); el.className = 'card' + (first ? ' first' : '');
+    const preview = M[4][1];
     el.innerHTML = `<div class="frame"><iframe src="${qs(Object.assign({ t: preview }, base))}" loading="lazy"></iframe></div>
       <div class="body"><h2>${title}</h2><p>${desc}</p>${controls || ''}<div class="links">
       <a class="play" target="_blank" href="${qs(base)}">Play full</a>
@@ -134,18 +143,37 @@ URL parameters of <code>single.html</code>: <code>n, ora, fai2…fai6, seed, all
   function render() {
     const M = moments();
     grid.innerHTML = '';
-    for (const s of STYLES) grid.appendChild(card(s.name, s.desc, { style: s.key }, '', M));
     const sel = (name, opts, cur) => `<select name="${name}">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
-    const flatCard = card('Flat background', 'No scenery: a colour gradient with a light repeating texture. Pick the colour and the texture; the UI skin follows the colour.',
+    const flatCard = card('Flat background', 'The client\'s choice: a colour gradient with a light repeating texture, no scenery. Rosso with the soft x is the default; pick another colour or texture to compare.',
       { flat: flatSel.flat, pattern: flatSel.pattern },
-      `<div class="params" style="padding:0 0 10px"><label>Colour ${sel('flat', FLATS, flatSel.flat)}</label><label>Texture ${sel('pattern', PATTERNS, flatSel.pattern)}</label></div>`, M);
+      `<div class="params" style="padding:0 0 10px"><label data-tip="Gradient colour of the flat background."><span>Colour</span>${sel('flat', FLATS, flatSel.flat)}</label><label data-tip="Light repeating texture over the gradient."><span>Texture</span>${sel('pattern', PATTERNS, flatSel.pattern)}</label></div>`, M, true);
     flatCard.querySelectorAll('select').forEach((s) => s.addEventListener('change', () => { flatSel[s.name] = s.value; render(); }));
     grid.appendChild(flatCard);
+    for (const s of STYLES) grid.appendChild(card(s.name, s.desc, { style: s.key }, '', M, false));
+    bindTips();
+  }
+  // tooltips: appear after two seconds of hovering a label
+  const tip = document.getElementById('tip'); let tipTimer = null;
+  function bindTips() {
+    document.querySelectorAll('[data-tip]').forEach((l) => {
+      if (l.dataset.bound) return; l.dataset.bound = '1';
+      l.addEventListener('mouseenter', () => {
+        clearTimeout(tipTimer);
+        tipTimer = setTimeout(() => {
+          tip.textContent = l.dataset.tip;
+          const r = l.getBoundingClientRect();
+          tip.style.left = Math.min(r.left, innerWidth - 340) + 'px'; tip.style.top = (r.bottom + 6) + 'px';
+          tip.hidden = false;
+        }, 2000);
+      });
+      l.addEventListener('mouseleave', () => { clearTimeout(tipTimer); tip.hidden = true; });
+    });
   }
   form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
   tform.addEventListener('submit', (e) => { e.preventDefault(); render(); });
   tform.addEventListener('input', moments);
   form.addEventListener('input', moments);
+  document.getElementById('newdraw').addEventListener('click', () => { seed = newSeed(); render(); });
   render();
 </script>
 </body>

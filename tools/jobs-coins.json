@@ -1,0 +1,47 @@
+[
+ {
+  "out": "out/coins/raw-2.png",
+  "size": "1536x1024",
+  "quality": "high",
+  "n": 1,
+  "model": "gpt-image-2.6-flare",
+  "background": "transparent",
+  "prompt": "A wide, horizontally continuous pile of gold coins inside a safe, seen straight from the front and slightly above, isolated on a fully transparent background with crisp edges: nothing but the coins is drawn, no floor, no walls, no cast shadow, no glow, no halo, no light rays, no sparkles. The pile runs across the entire width of the frame and is cut off by the left and right edges so it continues beyond both sides; the lowest coins rest exactly on the bottom edge of the frame; everything above the pile's silhouette is transparent. The coins are large: each coin is about one eighth of the frame width, so only eight or nine coins fit side by side. Chunky glossy saturated cartoon gold coins with a plain smooth face and a simple raised rim, no engravings or symbols, casual mobile-game style, lit softly from the front. ONLY COINS: no gems, no diamonds, no jewels, no crystals, no gold bars, no banknotes, no bags, no chests, no text, no numbers. A low, tidy row of short stacks of three to five coins each, side by side across the whole width, with a few loose coins lying flat in front; the pile reaches about forty-five percent of the frame height."
+ },
+ {
+  "out": "out/coins/raw-3.png",
+  "size": "1536x1024",
+  "quality": "high",
+  "n": 1,
+  "model": "gpt-image-2.6-flare",
+  "background": "transparent",
+  "prompt": "A wide, horizontally continuous pile of gold coins inside a safe, seen straight from the front and slightly above, isolated on a fully transparent background with crisp edges: nothing but the coins is drawn, no floor, no walls, no cast shadow, no glow, no halo, no light rays, no sparkles. The pile runs across the entire width of the frame and is cut off by the left and right edges so it continues beyond both sides; the lowest coins rest exactly on the bottom edge of the frame; everything above the pile's silhouette is transparent. The coins are large: each coin is about one eighth of the frame width, so only eight or nine coins fit side by side. Chunky glossy saturated cartoon gold coins with a plain smooth face and a simple raised rim, no engravings or symbols, casual mobile-game style, lit softly from the front. ONLY COINS: no gems, no diamonds, no jewels, no crystals, no gold bars, no banknotes, no bags, no chests, no text, no numbers. Short stacks of varying height, three to seven coins, side by side across the whole width, with loose coins in front of and between them; the pile reaches about fifty-five percent of the frame height."
+ },
+ {
+  "out": "out/coins/raw-4.png",
+  "size": "1536x1024",
+  "quality": "high",
+  "n": 1,
+  "model": "gpt-image-2.6-flare",
+  "background": "transparent",
+  "prompt": "A wide, horizontally continuous pile of gold coins inside a safe, seen straight from the front and slightly above, isolated on a fully transparent background with crisp edges: nothing but the coins is drawn, no floor, no walls, no cast shadow, no glow, no halo, no light rays, no sparkles. The pile runs across the entire width of the frame and is cut off by the left and right edges so it continues beyond both sides; the lowest coins rest exactly on the bottom edge of the frame; everything above the pile's silhouette is transparent. The coins are large: each coin is about one eighth of the frame width, so only eight or nine coins fit side by side. Chunky glossy saturated cartoon gold coins with a plain smooth face and a simple raised rim, no engravings or symbols, casual mobile-game style, lit softly from the front. ONLY COINS: no gems, no diamonds, no jewels, no crystals, no gold bars, no banknotes, no bags, no chests, no text, no numbers. A continuous heap of loose coins across the whole width with stacks rising behind it; the pile reaches about sixty-five percent of the frame height."
+ },
+ {
+  "out": "out/coins/raw-5.png",
+  "size": "1536x1024",
+  "quality": "high",
+  "n": 1,
+  "model": "gpt-image-2.6-flare",
+  "background": "transparent",
+  "prompt": "A wide, horizontally continuous pile of gold coins inside a safe, seen straight from the front and slightly above, isolated on a fully transparent background with crisp edges: nothing but the coins is drawn, no floor, no walls, no cast shadow, no glow, no halo, no light rays, no sparkles. The pile runs across the entire width of the frame and is cut off by the left and right edges so it continues beyond both sides; the lowest coins rest exactly on the bottom edge of the frame; everything above the pile's silhouette is transparent. The coins are large: each coin is about one eighth of the frame width, so only eight or nine coins fit side by side. Chunky glossy saturated cartoon gold coins with a plain smooth face and a simple raised rim, no engravings or symbols, casual mobile-game style, lit softly from the front. ONLY COINS: no gems, no diamonds, no jewels, no crystals, no gold bars, no banknotes, no bags, no chests, no text, no numbers. A tall continuous mound of loose coins across the whole width with tall stacks behind it, coins spilling down the front; the pile reaches about eighty percent of the frame height."
+ },
+ {
+  "out": "out/coins/raw-6.png",
+  "size": "1536x1024",
+  "quality": "high",
+  "n": 1,
+  "model": "gpt-image-2.6-flare",
+  "background": "transparent",
+  "prompt": "A wide, horizontally continuous pile of gold coins inside a safe, seen straight from the front and slightly above, isolated on a fully transparent background with crisp edges: nothing but the coins is drawn, no floor, no walls, no cast shadow, no glow, no halo, no light rays, no sparkles. The pile runs across the entire width of the frame and is cut off by the left and right edges so it continues beyond both sides; the lowest coins rest exactly on the bottom edge of the frame; everything above the pile's silhouette is transparent. The coins are large: each coin is about one eighth of the frame width, so only eight or nine coins fit side by side. Chunky glossy saturated cartoon gold coins with a plain smooth face and a simple raised rim, no engravings or symbols, casual mobile-game style, lit softly from the front. ONLY COINS: no gems, no diamonds, no jewels, no crystals, no gold bars, no banknotes, no bags, no chests, no text, no numbers. An overflowing hoard across the whole width: a mountain of coins with tall stacks and heaps, coins tumbling down the front slope; the pile reaches about ninety-five percent of the frame height, almost touching the top edge."
+ }
+]

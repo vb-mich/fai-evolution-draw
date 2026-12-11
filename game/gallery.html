@@ -10,14 +10,20 @@
   body { margin: 0; background: #14110f; color: #f3ede4; font: 15px/1.45 'Nunito', system-ui, sans-serif; }
   header { padding: 28px 40px 10px; }
   h1 { margin: 0 0 6px; font: 700 30px 'Fredoka'; }
-  header p { margin: 0; color: #b9afa3; max-width: 900px; }
+  header p { margin: 0 0 6px; color: #b9afa3; max-width: 900px; }
+  header a { color: #ffb14a; font-weight: 700; }
   .params { display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 14px 40px 6px; align-items: end; }
-  .params label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #b9afa3; }
+  .params label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #b9afa3; cursor: default; }
+  .params label > span { white-space: nowrap; }
   .params input, .params select { background: #241f1b; color: #fff; border: 1px solid #3a322c; border-radius: 6px; padding: 6px 8px; font: 600 14px 'Nunito'; }
-  .params input[type=text] { width: 110px; }
+  .params input[type=text] { width: 120px; }
+  .params input[type=number] { width: 92px; }
   .params button { background: #e8431f; color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: 700 14px 'Nunito'; cursor: pointer; }
+  .params button.alt { background: #153D8A; }
+  .total { margin: 6px 40px 0; display: inline-block; padding: 6px 10px; border-radius: 6px; background: rgba(246,200,76,.14); color: #ffe39a; font-weight: 700; font-size: 13px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 22px; padding: 18px 40px 40px; }
   .card { background: #1d1916; border: 1px solid #2d2722; border-radius: 14px; overflow: hidden; }
+  .card.first { border-color: #e8431f; box-shadow: 0 0 0 1px #e8431f; }
   .card .frame { position: relative; aspect-ratio: 16/9; background: #000; }
   .card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
   .card .body { padding: 12px 16px 14px; }
@@ -27,54 +33,52 @@
   .links a.play { background: #e8431f; }
   .note { padding: 0 40px 30px; color: #8f857a; font-size: 13px; max-width: 900px; }
   kbd { background: #2b2520; border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+  #tip { position: fixed; z-index: 99; max-width: 320px; padding: 8px 10px; border-radius: 8px; background: #fff8ea; color: #2a1a10; font: 600 13px/1.4 'Nunito'; box-shadow: 0 8px 20px rgba(0,0,0,.45); pointer-events: none; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Fai Evolution – draw page, style alternatives</h1>
-  <p>Every card is the same engine with a different skin. The previews are paused on the first prize reveal; use the links to jump to key moments or play the full sequence (about 51 s).</p>
-  <p><a href="Fai-single-scene.html" style="color:#ffb14a;font-weight:700">Single-scene prototype (W1)</a>: all five vaults on one screen, reels inside the safes, with a settings panel for the timings.</p>
+  <h1>Fai Evolution – one vault at a time, style alternatives</h1>
+  <p>Every card is the same engine with a different skin: one safe per game, reels below or inside it, the door opening on the prize, a recap strip and a final recap. The numbers are drawn at random for every visit of this page; previews are paused on the first prize reveal.</p>
+  <p><a href="Fai-single-scene.html">Go to the single-scene gallery (all five vaults on one screen)</a></p>
 </header>
 <form class="params" id="params">
-  <label>Draw n. <input type="text" name="n" value="110"></label>
-  <label>Time <input type="text" name="ora" value="10:04"></label>
-  <label>Fai2 <input type="text" name="fai2" value="30" maxlength="2"></label>
-  <label>Fai3 <input type="text" name="fai3" value="586" maxlength="3"></label>
-  <label>Fai4 <input type="text" name="fai4" value="0687" maxlength="4"></label>
-  <label>Fai5 <input type="text" name="fai5" value="35900" maxlength="5"></label>
-  <label>Fai6 <input type="text" name="fai6" value="150227" maxlength="6"></label>
-  <label>Seed <input type="text" name="seed" value="1"></label>
-  <label>Safe set <select name="set"><option value="">style default</option><option value="a">designer set 1 (Figma Option 1)</option><option value="b">designer set 2 (colour-coded)</option></select></label>
-  <label>Layout <select name="layout"><option value="">Panel below the safe</option><option value="embedded">A · Lock plate above the door</option><option value="door">B · Reels on the door</option></select></label>
-  <label>Logos <select name="logos"><option value="">Multi-colour</option><option value="navy">Dark blue</option><option value="red">Red</option></select></label>
+  <label data-tip="Shown in the header plate as ESTRAZIONE N."><span>Draw number</span><input type="text" name="n" value="110"></label>
+  <label data-tip="Shown in the header plate next to the draw number."><span>Draw time</span><input type="text" name="ora" value="10:04"></label>
+  <label data-tip="Which safe illustrations to use: the style's own generated set, or one of the two sets exported by the designer."><span>Safe set</span><select name="set"><option value="">Style default</option><option value="a">Designer set 1 (Figma Option 1)</option><option value="b">Designer set 2 (colour-coded)</option></select></label>
+  <label data-tip="Where the reels sit: in a panel below the safe, in a lock plate set into the safe above the door, or on the door itself."><span>Layout</span><select name="layout"><option value="">Panel below the safe</option><option value="embedded">A · Lock plate above the door</option><option value="door">B · Reels on the door</option></select></label>
+  <label data-tip="Chance, per reel, to seem to land one digit past its number, rest, then roll back onto it (roll). Each roll-back adds 0.7–1.4 s to the draw. 0 switches it off."><span>Roll-back chance (%)</span><input type="number" name="roll" step="5" min="0" max="100" value="15"></label>
   <button type="submit">Apply</button>
+  <button type="button" class="alt" id="newdraw" data-tip="Draws new random numbers for all cards.">Nuova estrazione</button>
 </form>
+<div class="total" id="total"></div>
 <div class="grid" id="grid"></div>
-<p class="note">Keyboard in the player: <kbd>space</kbd> pause, <kbd>←</kbd>/<kbd>→</kbd> ±1 s (<kbd>shift</kbd> ±5 s), <kbd>,</kbd>/<kbd>.</kbd> frame step, <kbd>0</kbd>–<kbd>6</kbd> jump to countdown, Fai2…Fai6, recap, <kbd>R</kbd> restart, <kbd>D</kbd> debug overlay.
-URL parameters: <code>n, ora, fai2…fai6, seed, layout, style, set, bg, flat, pattern, speed, t, debug, mode=capture&amp;fps=60</code>.</p>
+<div id="tip" hidden></div>
+<p class="note">Keyboard in the player: <kbd>space</kbd> pause, <kbd>←</kbd>/<kbd>→</kbd> ±1 s (<kbd>shift</kbd> ±5 s), <kbd>,</kbd>/<kbd>.</kbd> frame step, <kbd>0</kbd>–<kbd>6</kbd> jump to countdown, Fai2…Fai6, recap, <kbd>R</kbd> restart, <kbd>D</kbd> debug overlay. At the end of the draw the player offers "Nuova estrazione" (new numbers) and "Ripeti estrazione" (same draw again).
+URL parameters of <code>index.html</code>: <code>n, ora, seed, roll, layout, style, set, bg, flat, pattern, logos, speed, t, debug, mode=capture&amp;fps=60</code>.</p>
 <script>
   const STYLES = [
-    { key: 'D', name: 'D · Vault room', desc: 'Closest to the Figma draft: warm golden vault, designer safes (set 1), red panel. Reference option.' },
+    { key: 'D', name: 'D · Vault room', desc: 'Golden vault room, generated safes with colour-coded doors.' },
     { key: 'A', name: 'A · Velluto e oro', desc: 'Deep crimson velvet theatre, brass and ivory. Red stays the backdrop but dark and textured.' },
     { key: 'B', name: 'B · Candy clay', desc: 'Cream and peach with coral accents, brandbook toy objects. The lightest, friendliest option.' },
     { key: 'C', name: 'C · Night bank', desc: 'Navy and teal vault with gold rims; red is reserved for the hero safe and accents.' },
   ];
-  const FLATS = [
-    ['red', 'Rosso – like the current video'], ['gold', 'Warm golden'], ['peach', 'Peach'],
-    ['crimson', 'Deep crimson velvet'], ['navy', 'Navy and teal'],
-  ];
+  const FLATS = [['red', 'Rosso – like the current video'], ['gold', 'Warm golden'], ['peach', 'Peach'], ['crimson', 'Deep crimson velvet'], ['navy', 'Navy and teal']];
   const PATTERNS = [['x', 'Soft x'], ['dots', 'Dots'], ['diamonds', 'Diamonds'], ['none', 'No texture']];
   const MOMENTS = [['Countdown', 2.2], ['Fai2 spin', 6.6], ['Fai2 prize', 9.4], ['Fai4 spin', 21], ['Fai6 stop', 42], ['Recap', 48]];
-  const form = document.getElementById('params'), grid = document.getElementById('grid');
+  const form = document.getElementById('params'), grid = document.getElementById('grid'), totalEl = document.getElementById('total');
   let flatSel = { flat: 'red', pattern: 'x' };
+  let seed = newSeed();
+  function newSeed() { return String(100000 + Math.floor(Math.random() * 900000)); }
   function qs(extra) {
     const p = new URLSearchParams();
-    for (const [k, v] of new FormData(form)) if (v) p.set(k, v);
+    for (const [k, v] of new FormData(form)) if (String(v).trim()) p.set(k, String(v).trim());
+    p.set('seed', seed);
     for (const k in extra) p.set(k, extra[k]);
     return 'index.html?' + p.toString();
   }
-  function card(title, desc, base, controls) {
-    const el = document.createElement('div'); el.className = 'card';
+  function card(title, desc, base, controls, first) {
+    const el = document.createElement('div'); el.className = 'card' + (first ? ' first' : '');
     el.innerHTML = `<div class="frame"><iframe src="${qs(Object.assign({ t: 9.4 }, base))}" loading="lazy"></iframe></div>
       <div class="body"><h2>${title}</h2><p>${desc}</p>${controls || ''}<div class="links">
       <a class="play" target="_blank" href="${qs(base)}">Play full</a>
@@ -82,16 +86,35 @@ URL parameters: <code>n, ora, fai2…fai6, seed, layout, style, set, bg, flat, p
     return el;
   }
   function render() {
+    totalEl.textContent = `seed ${seed} · about 51 s per draw`;
     grid.innerHTML = '';
-    for (const s of STYLES) grid.appendChild(card(s.name, s.desc, { style: s.key }));
     const sel = (name, opts, cur) => `<select name="${name}">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
-    const flatCard = card('Flat background', 'No scenery: a colour gradient with a light repeating texture. Pick the colour and the texture; the UI skin follows the colour.',
+    const flatCard = card('Flat background', 'The client\'s choice: a colour gradient with a light repeating texture, no scenery. Rosso with the soft x is the default; pick another colour or texture to compare.',
       { flat: flatSel.flat, pattern: flatSel.pattern },
-      `<div class="params" style="padding:0 0 10px"><label>Colour ${sel('flat', FLATS, flatSel.flat)}</label><label>Texture ${sel('pattern', PATTERNS, flatSel.pattern)}</label></div>`);
+      `<div class="params" style="padding:0 0 10px"><label data-tip="Gradient colour of the flat background."><span>Colour</span>${sel('flat', FLATS, flatSel.flat)}</label><label data-tip="Light repeating texture over the gradient."><span>Texture</span>${sel('pattern', PATTERNS, flatSel.pattern)}</label></div>`, true);
     flatCard.querySelectorAll('select').forEach((s) => s.addEventListener('change', () => { flatSel[s.name] = s.value; render(); }));
     grid.appendChild(flatCard);
+    for (const s of STYLES) grid.appendChild(card(s.name, s.desc, { style: s.key }, '', false));
+    bindTips();
+  }
+  const tip = document.getElementById('tip'); let tipTimer = null;
+  function bindTips() {
+    document.querySelectorAll('[data-tip]').forEach((l) => {
+      if (l.dataset.bound) return; l.dataset.bound = '1';
+      l.addEventListener('mouseenter', () => {
+        clearTimeout(tipTimer);
+        tipTimer = setTimeout(() => {
+          tip.textContent = l.dataset.tip;
+          const r = l.getBoundingClientRect();
+          tip.style.left = Math.min(r.left, innerWidth - 340) + 'px'; tip.style.top = (r.bottom + 6) + 'px';
+          tip.hidden = false;
+        }, 2000);
+      });
+      l.addEventListener('mouseleave', () => { clearTimeout(tipTimer); tip.hidden = true; });
+    });
   }
   form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  document.getElementById('newdraw').addEventListener('click', () => { seed = newSeed(); render(); });
   render();
 </script>
 </body>

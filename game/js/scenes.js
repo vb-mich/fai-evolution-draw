@@ -122,8 +122,15 @@
       // local timeline
       const tl = (this.tl = {});
       tl.spinStart = T.enter + T.spinDelay;
-      tl.stops = game.digits.map((_, i) => tl.spinStart + T.spinBase + i * T.stagger);
-      tl.lastStop = tl.stops[n - 1];
+      // reels stop left to right; now and then a reel seems to land a digit past its number and rolls back,
+      // which adds the roll-back time to that game's stop sequence (seeded per draw and game)
+      const rng = FAI.rng(FAI.hash(`${draw.seed}:${game.id}`));
+      const sps = game.digits.map(() => FAI.stopParams(rng, R.stop));
+      const rps = game.digits.map(() => FAI.rollParams(rng, C.rollback));   // per reel: roll-back or null
+      tl.stops = []; tl.lands = [];
+      let ts = tl.spinStart + T.spinBase;
+      game.digits.forEach((_, i) => { tl.stops[i] = ts; tl.lands[i] = ts + (rps[i] ? rps[i].hold + rps[i].T : 0); ts = tl.lands[i] + T.stagger; });
+      tl.lastStop = tl.lands[n - 1];
       tl.lockStart = tl.lastStop + R.bounceT;
       tl.openStart = tl.lockStart + T.lock;
       tl.prizeStart = tl.openStart + 0.25;
@@ -132,9 +139,9 @@
       tl.pillAt = tl.end - 0.1;
 
       // reel motions; resting digits and coin burst are seeded per draw/game
-      const rng = FAI.rng(FAI.hash(`${draw.seed}:${game.id}`));
       this.motions = game.digits.map((d, i) => new FAI.ReelMotion({
-        start: tl.spinStart, stop: tl.stops[i], target: d, startDigit: Math.floor(rng() * 10), cfg: R }));
+        start: tl.spinStart, stop: tl.stops[i], target: d, startDigit: Math.floor(rng() * 10), cfg: R,
+        sp: sps[i], rp: rps[i] }));
 
       // safe: body image + door crop(s) that swing on a hinge + interior underneath
       const img = images.safe[game.id];
@@ -151,7 +158,7 @@
       const dr = { x: dx * sw, y: dy * sh, w: dw * sw, h: dh * sh };
       const interior = (this.interior = el('div', 'safe-interior', safe));
       Object.assign(interior.style, { left: dr.x + 'px', top: dr.y + 'px', width: dr.w + 'px', height: dr.h + 'px' });
-      el('div', 'coins-pile', interior);
+      FAI.coinStash(interior, game.id);
       this.glowIn = el('div', 'interior-glow', interior);
       this.doors = [];
       const mkDoor = (x, w, origin) => {
@@ -227,7 +234,7 @@
       this.reels.forEach((reel, i) => {
         const m = this.motions[i];
         reel.set(m.pos(local), m.speed(local), R.cruise);
-        const sinceStop = local - tl.stops[i];
+        const sinceStop = local - tl.lands[i];
         reel.setFlash(sinceStop >= 0 ? Math.max(0, 1 - sinceStop / 0.45) : 0);
         reel.setLocked(sinceStop >= 0);
         const inLock = local >= tl.lockStart && local < tl.exitStart;

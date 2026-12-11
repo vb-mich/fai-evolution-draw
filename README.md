@@ -9,10 +9,10 @@ prize reveal and final recap, in about 51 seconds at 1920×1080. Pure HTML/CSS/J
   frame-exact recording workflow.
 - `tools/` – static dev server, Puppeteer capture script, asset generation and chroma-key helpers.
 
-Draw data comes from the URL, for example:
+Draw data comes from the URL; without it the numbers are random and the seed is written into the address. For example:
 
 ```
-game/index.html?n=110&ora=10:04&fai2=30&fai3=586&fai4=0687&fai5=35900&fai6=150227&seed=1&style=D
+game/index.html?n=110&ora=10:04&fai2=30&fai3=586&fai4=0687&fai5=35900&fai6=150227&seed=1
 ```
 
 Styles: `D` vault room, `A` velluto e oro, `B` candy clay, `C` night bank. Safe sets: `set=a|b` (designer exports),

@@ -51,6 +51,42 @@
       <ellipse cx="92" cy="90" rx="9" ry="5" fill="rgba(255,255,255,.45)"/></svg>`;
   }
 
+  /* A mound of gold coins that always fits its box (bottom-aligned, aspect preserved). */
+  FAI.coinPileSVG = function () {
+    const id = 'cp' + (uid++);
+    const rows = [[14, 92, 5], [34, 78, 4], [54, 64, 3], [74, 50, 2], [94, 36, 1]];
+    let coins = '';
+    rows.forEach(([x0, y, n]) => {
+      const step = (200 - 2 * x0 - 36) / Math.max(1, n - 1);
+      for (let i = 0; i < n; i++) {
+        const cx = n === 1 ? 100 : x0 + 18 + i * step;
+        coins += `<ellipse cx="${cx.toFixed(1)}" cy="${y + 4}" rx="19" ry="7" fill="#8a5a0c"/>` +
+                 `<ellipse cx="${cx.toFixed(1)}" cy="${y}" rx="19" ry="7" fill="url(#${id})" stroke="#9a6410" stroke-width="1.2"/>` +
+                 `<ellipse cx="${(cx - 5).toFixed(1)}" cy="${y - 2}" rx="8" ry="2.4" fill="rgba(255,255,255,.45)"/>`;
+      }
+    });
+    return `<svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMax meet"><defs>
+      <radialGradient id="${id}" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff3b8"/><stop offset=".55" stop-color="#f3c04a"/><stop offset="1" stop-color="#c58a16"/></radialGradient></defs>${coins}</svg>`;
+  };
+
+  /* Coin stash inside a doorway: the texture for that game (assets/img/coins/stash-N.webp: a seamless horizontal
+     tile of a coin pile on a transparent background, low and tidy for Fai2 up to an overflowing hoard for Fai6).
+     The doorway scales it to its height and repeats it across its width, so the coins keep one size and a wider
+     doorway simply holds more of them. The procedural mound above is the fallback while the texture is missing;
+     the players preload the textures and record the misses in FAI.textures. */
+  FAI.coinStashSrc = (n) => `assets/img/coins/stash-${n}.webp`;
+  FAI.textures = {};
+  FAI.coinStash = function (parent, n) {
+    const box = el('div', 'coins', parent);
+    if (FAI.textures[FAI.coinStashSrc(n)] === false) { box.innerHTML = FAI.coinPileSVG(); return box; }
+    box.classList.add('tex');
+    box.style.backgroundImage = `url(${FAI.coinStashSrc(n)})`;
+    return box;
+  };
+  /* Preload job for the players: resolves either way, remembering whether the texture exists. */
+  FAI.loadCoinStash = (n) => FAI.loadImage(FAI.coinStashSrc(n))
+    .then(() => (FAI.textures[FAI.coinStashSrc(n)] = true), () => (FAI.textures[FAI.coinStashSrc(n)] = false));
+
   FAI.Cabinet = class {
     /* opts: { n, layout: 'embedded' | 'door', color, logoSrc, k?: cabinet overrides, r?: reel overrides, compact?: bool } */
     constructor(parent, opts) {
@@ -89,7 +125,7 @@
 
       const way = (this.doorway = el('div', 'cab-doorway', inner));
       Object.assign(way.style, { left: G.pad + 'px', top: dy + 'px', width: G.innerW + 'px', height: G.doorH + 'px' });
-      el('div', 'coins-pile', way);
+      FAI.coinStash(way, n);
       this.glow = el('div', 'interior-glow', way);
 
       this.doors = []; this.doorRows = [];

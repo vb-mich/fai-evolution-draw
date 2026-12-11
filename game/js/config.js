@@ -27,8 +27,10 @@
       finalT: 1.2,      // readable approach duration
       finalK: 4,        // digits traversed during the readable approach
       finalP: 1.6,      // approach curve exponent (higher = slower last digit)
-      bounceA: 0.2,     // overshoot in digits
-      bounceT: 0.35,    // overshoot + settle time
+      bounceT: 0.5,     // time the timeline leaves for the jump (the longest settle below)
+      // the stop, drawn per reel so no two look alike: approach length/time/curve vary by ±vary, the jump
+      // overshoots by A digits and settles over `settle` s as a damped wave (decay, number of half waves)
+      stop: { vary: 0.15, A: [0.12, 0.32], settle: [0.3, 0.5], decay: [2.4, 3.8], waves: [2, 3] },
       cellH: 150, winW: 150, winH: 240, gap: 22, labelH: 46,
       openAngle: 78,    // door swing in degrees (keep < 90 so the door stays visible)
     },
@@ -98,21 +100,44 @@
     // vaults stop one after the other. Every value can be overridden in the URL with the same name.
     single: {
       build: 1.0,     // cabinets appear
-      allsp: 3.5,     // all twenty reels spin before the first stop
-      pvsp: 1.5,      // per vault: spotlight moves and settles before its first stop
-      pvst: 0.7,      // per vault: interval between consecutive reel stops
-      pvdo: 2.0,      // per vault: door opens, coins
-      pvbb: 0.5,      // per vault: beat before the next spotlight
+      allsp: 3.0,     // fast spin before the first vault starts slowing down
+      crawl: 4.0,     // slow rolling before each stop: the readable "almost combinations" phase
+      pvsp: 0.6,      // spotlight lead: the vault lights up and scales up this long before its first stop
+      pvst: 0.7,      // interval between consecutive reel stops inside a vault
+      pvdo: 1.4,      // door opens, coins
+      pvbb: 0.4,      // pause before the next vault
+      startGap: 0.9,  // Random start only: average gap between one vault starting and the next
+      reelGap: 0.25,  // reels of a vault start this far apart, each with the loading nudge
+      digitFade: 0.3, // each reel's digits fade in over this long, fully visible the instant its loading nudge begins
       finale: 3.0,    // all five open, light sweep
       transition: 1.0,// fade to the recap
       recap: 5.0,     // recap hold
+      start: 'ordered', // start mechanic: 'ordered' (all vaults together) | 'random' (one after the other, random order)
+      stop: 'ordered',  // stop mechanic: 'ordered' (Fai2…Fai6) | 'follow' (same order as the start) | 'random'
+      roll: 15,         // roll-back chance per reel, percent (URL roll=; the other roll-back values are in `rollback`)
       // compact reels and cabinet used by this layout: a tight digit pitch (cellH) with a taller window (winH)
-      // keeps about a third of the previous and next digit visible above and below the drawn one
+      // keeps about 40% of the previous and next digit visible above and below the drawn one
       reel: { cellH: 100, winW: 110, winH: 188, gap: 14, labelH: 26, fontK: 0.96 },
-      order: '',      // '' = random order of vaults seeded by the draw seed; 'seq' = Fai2…Fai6; or e.g. '2,6,4,3,5'
       cab: { rim: 14, pad: 10, plateP: 20, plateT: 8, doorH: 108, gapPD: 8, feet: 10, minInner: 0, seam: 6 },
       rows: [[0, 1, 2], [3, 4]], rowTops: [140, 560], gapX: 40,
+      scaleUp: 1.06,  // the vault about to fix its combination grows by this much
     },
+
+    // Reel motion of the single scene (FAI.ReelMotion2): loading nudge, spin-up, cruise, brake, slow crawl,
+    // final approach, then the jump stop.
+    reel2: {
+      cruise: 16, upT: 0.5, nudgeT: 0.3, nudgeA: 0.35, brakeT: 0.5, crawlV0: 2.4, minFast: 0.8,
+      // the stop: readable approach (K digits over T s, exponent p, each varied by ±vary per reel), then a jump
+      // (overshoot by A digits, damped wave over `settle` s with `decay` and `waves` half waves) drawn per reel
+      stop: { K: 1.2, T: 1.0, p: 1.4, vary: 0.2, A: [0.14, 0.4], settle: [0.45, 0.75], decay: [2.4, 3.8], waves: [2, 3] },
+    },
+
+    // Roll-back near win (both versions): with probability p per reel (URL roll=, in percent), a reel seems to land
+    // one digit past its number with a smaller jump (fake × its amplitude, its own decay and waves), rests `hold` s,
+    // then rolls back over `T` s (ease-in exponent `pow`) and lands on the drawn digit with the real jump. Every
+    // value is drawn per reel from its range, so no two roll-backs look alike. Each roll-back adds hold + T to its
+    // game's stop sequence, so the chance also sets the length of the draw (see README).
+    rollback: { p: 0.15, hold: [0.3, 0.6], T: [0.4, 0.8], pow: [1.3, 2.2], fake: [0.3, 0.7], decay: [2.4, 4], waves: [1, 3], over: 1 },
 
     // Flat backgrounds: a radial gradient plus a subtle repeating texture, no scenery.
     // URL: flat=<key> (optionally with style=… to force a UI skin; otherwise the flat's own suggestion is used)
